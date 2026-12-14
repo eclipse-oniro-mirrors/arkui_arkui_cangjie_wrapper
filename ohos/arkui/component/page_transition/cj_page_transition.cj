@@ -336,7 +336,6 @@ public class PageTransitionEnter <: CommonTransition {
     *
     * @param { ?PageTransitionCallback } event - The callback on transition enter.
     * @returns { This }
-    * @throws { BusinessException } 190002 - The callback function is invalid.
     */
     @!APILevel[
         since: "22",

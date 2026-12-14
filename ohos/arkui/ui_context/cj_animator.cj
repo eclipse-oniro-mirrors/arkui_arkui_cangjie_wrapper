@@ -495,6 +495,8 @@ public class AnimatorResult <: RemoteDataLite {
 
     /**
      * Start the animation.
+     * @throws { BusinessException } 100001 - Internal error. Possible causes:
+     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -511,6 +513,8 @@ public class AnimatorResult <: RemoteDataLite {
 
     /**
      * Ends the animation.
+     * @throws { BusinessException } 100001 - Internal error. Possible causes:
+     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -527,6 +531,8 @@ public class AnimatorResult <: RemoteDataLite {
 
     /**
      * Pauses the animation.
+     * @throws { BusinessException } 100001 - Internal error. Possible causes:
+     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -543,6 +549,8 @@ public class AnimatorResult <: RemoteDataLite {
 
     /**
      * Cancels the animation.
+     * @throws { BusinessException } 100001 - Internal error. Possible causes:
+     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -560,6 +568,8 @@ public class AnimatorResult <: RemoteDataLite {
     /**
      * Plays the animation in reverse direction.
      * Invalid when using interpolating-spring curve.
+     * @throws { BusinessException } 100001 - Internal error. Possible causes:
+     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -597,6 +607,8 @@ public class AnimatorResult <: RemoteDataLite {
      * Sets the FrameRateRange of the DynamicSyncScene.
      *
      * @param { ExpectedFrameRateRange } rateRange - The expected frame rate range.
+     * @throws { BusinessException } 100001 - Internal error. Possible causes:
+     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
