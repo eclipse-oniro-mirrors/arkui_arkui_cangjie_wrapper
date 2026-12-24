@@ -29,7 +29,7 @@ public class View_Flex_init_004 {
             Flex(direction: FlexDirection.Row, space: FlexSpaceOptions(mainSpacing: LengthMetrics(50.0))) {
                 Text("A").size(width: 50.vp, height: 50.vp).backgroundColor(0xF5DEB3).id("fsm_1")
                 Text("B").size(width: 50.vp, height: 50.vp).backgroundColor(0xD2B48C).id("fsm_2")
-            }.width(500.px).backgroundColor(0xAFEEEE).id("flex_space_main")
+            }.width(200.vp).backgroundColor(0xAFEEEE).id("flex_space_main")
         }.margin(top: 10, left: 10)
     }
 }
