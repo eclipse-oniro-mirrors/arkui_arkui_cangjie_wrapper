@@ -19,7 +19,7 @@ import ohos.arkui.component.common.{CallbackCJWebResourceRequest, CommonMethodCo
 import ohos.arkui.component.native_struct.{FfiMapToCFFIArray, FfiWebResourceRequest, CJSetRotate}
 import ohos.arkui.component.util.{transResourceMediaToString, transAppResourceToResourceColor, transAppResourceToLength}
 import ohos.base.{APP_LOG, VectorStringHandle, ExternalString, FFIVectorString, FFIVectorInt64, VectorInt64Handle, ResourceStr, Callback, ResourceColor, Color, Length, LengthProp}
-import ohos.ffi.{CArrString, Callback1Param}
+import ohos.ffi.{CArrString, BaseCallBack, Callback1Param}
 import ohos.labels.{APILevel}
 import ohos.web.webview.{WebviewController}
 import std.collection.ArrayList
@@ -933,15 +933,7 @@ public class Web <: CommonMethodComponent<Web> & WebAttribute {
 
                 let funcVec = FFIVectorInt64(tmpFuncList.size)
                 for (i in 0..tmpFuncList.size) {
-                    let wrapper = {
-                        p: CString =>
-                        let data = p.toString()
-                        let str = tmpFuncList[i](data)
-                        LibC.free(p)
-                        let cstr = LibC.mallocCString(str)
-                        return cstr
-                    }
-                    let lambdaData = Callback1Param<CString, CString>(wrapper)
+                    let lambdaData = WebProxyCallback({ data => tmpFuncList[i](data) })
                     funcVec.setElement(i, lambdaData.getID())
                 }
 
@@ -1009,5 +1001,30 @@ public class Web <: CommonMethodComponent<Web> & WebAttribute {
                     cx.value, cx.unitType.getValue(), cy.value, cy.unitType.getValue()))
         }
         this
+    }
+}
+
+// Mark the argument as consumed before invoking application code, even if it throws.
+private class WebProxyCallback <: BaseCallBack {
+    WebProxyCallback(let callback: (String) -> String) {
+        registerSelf()
+    }
+
+    protected func invoke(argc: Int32, argv: CPointer<CPointer<Unit>>, res: CPointer<Unit>): Unit {
+        if (argc != 1 || argv.isNull() || res.isNull()) {
+            return
+        }
+        unsafe {
+            let input = CPointer<CString>(argv.read()).read()
+            let output = CPointer<CString>(res)
+            output.write(CString(CPointer<UInt8>()))
+            let data: String
+            try {
+                data = input.toString()
+            } finally {
+                LibC.free(input)
+            }
+            output.write(LibC.mallocCString(callback(data)))
+        }
     }
 }
