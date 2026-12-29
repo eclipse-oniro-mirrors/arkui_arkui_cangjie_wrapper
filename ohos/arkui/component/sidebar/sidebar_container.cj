@@ -49,7 +49,7 @@ foreign {
 }
 
 /**
- * Defines the icon resources for different states of the sidebar control button.
+ * ButtonStyle icons.
  */
 @!APILevel[
     since: "22",
@@ -113,7 +113,7 @@ struct CJSideBarButtonStyle {
 }
 
 /**
- * Defines the appearance and positioning of the sidebar control button.
+ * Sets the control button style.
  */
 @!APILevel[
     since: "22",
@@ -121,7 +121,8 @@ struct CJSideBarButtonStyle {
 ]
 public class ButtonStyle {
     /**
-     * Set the left of control button
+     * Set the left of control button.
+     * @default 16.0
      */
     @!APILevel[
         since: "22",
@@ -130,7 +131,8 @@ public class ButtonStyle {
     public var left: ?Float64
 
     /**
-     * Set the top of control button
+     * Set the top of control button.
+     * @default 24.0
      */
     @!APILevel[
         since: "22",
@@ -139,7 +141,8 @@ public class ButtonStyle {
     public var top: ?Float64
 
     /**
-     * Set the width of control button
+     * Set the width of control button.
+     * @default 24.0
      */
     @!APILevel[
         since: "22",
@@ -148,7 +151,8 @@ public class ButtonStyle {
     public var width: ?Float64
 
     /**
-     * Set the height of control button
+     * Set the height of control button.
+     * @default 24.0
      */
     @!APILevel[
         since: "22",
@@ -157,7 +161,7 @@ public class ButtonStyle {
     public var height: ?Float64
 
     /**
-     * Set the button icon when sidebar status has changed
+     * Set the button icon when sidebar status has changed.
      */
     @!APILevel[
         since: "22",
@@ -208,8 +212,8 @@ struct CJDividerStyle {
 }
 
 /**
- * Provides a class for the style of a divider including stroke width, color, start margin and end margin.
- * Defines the appearance properties of the divider between the sidebar and main content.
+ * Provides a class for the style of an divider including stroke width, color, start margin
+ * and end margin.
  */
 @!APILevel[
     since: "22",
@@ -217,7 +221,8 @@ struct CJDividerStyle {
 ]
 public class DividerStyle {
     /**
-     * Define the stroke width of the divider
+     * Define the stroke width of the divider.
+     * @default 1.vp
      */
     @!APILevel[
         since: "22",
@@ -226,7 +231,7 @@ public class DividerStyle {
     public var strokeWidth: ?Length
 
     /**
-     * Define the color width of the divider
+     * Define the color of the divider
      */
     @!APILevel[
         since: "22",
@@ -236,6 +241,8 @@ public class DividerStyle {
 
     /**
      * Define the start margin of the divider
+     *
+     * @default 0.vp
      */
     @!APILevel[
         since: "22",
@@ -245,6 +252,8 @@ public class DividerStyle {
 
     /**
      * Define the end margin of the divider
+     *
+     * @default 0.vp
      */
     @!APILevel[
         since: "22",
@@ -317,7 +326,7 @@ foreign {
 }
 
 /**
- * A container component that provides a collapsible sidebar for navigation or additional content.
+ * Defines SideBarContainer Component.
  */
 @!APILevel[
     since: "22",
@@ -344,10 +353,10 @@ public class SideBarContainer <: CommonMethodComponent<SideBarContainer> & SideB
     }
 
     /**
-     * Callback showControlButton function when setting the status of sidebar
+     * Callback showControlButton function when setting the status of sidebar.
      *
-     * @param { ?Bool } value
-     * @returns { This }
+     * @param { ?Bool } value - Whether to show the sidebar.
+     * @returns { This } Returns the SideBarContainer instance.
      */
     @!APILevel[
         since: "22",
@@ -361,10 +370,10 @@ public class SideBarContainer <: CommonMethodComponent<SideBarContainer> & SideB
     }
 
     /**
-     * Callback controlButton function when setting the style of button
+     * Callback controlButton function when setting the style of button.
      *
-     * @param { ?ButtonStyle } value
-     * @returns { This }
+     * @param { ?ButtonStyle } value - The button style.
+     * @returns { This } Returns the SideBarContainer instance.
      */
     @!APILevel[
         since: "22",
@@ -407,10 +416,10 @@ public class SideBarContainer <: CommonMethodComponent<SideBarContainer> & SideB
     }
 
     /**
-     * Callback showControlButton function when setting the status of button
+     * Callback showControlButton function when setting the status of button.
      *
-     * @param { ?Bool } value
-     * @returns { This }
+     * @param { ?Bool } value - Whether to show the control button.
+     * @returns { This } Returns the SideBarContainer instance.
      */
     @!APILevel[
         since: "22",
@@ -426,8 +435,9 @@ public class SideBarContainer <: CommonMethodComponent<SideBarContainer> & SideB
     /**
      * Trigger callback when sidebar style of showing change finished.
      *
-     * @param { ?(Bool) -> Unit } callback
-     * @returns { This }
+     * @param { ?(Bool) -> Unit } callback - The callback function triggered when sidebar style changes.
+     * The parameter indicates whether the sidebar is currently shown (true) or hidden (false).
+     * @returns { This } Returns the SideBarContainer instance.
      */
     @!APILevel[
         since: "22",
@@ -443,10 +453,10 @@ public class SideBarContainer <: CommonMethodComponent<SideBarContainer> & SideB
     }
 
     /**
-     * Sets the length of sidebar.
+     * Sets the length of sidebar. default value is 240vp
      *
-     * @param { ?Length } value
-     * @returns { This }
+     * @param { ?Length } value - The width of the sidebar. The default value is 240.vp.
+     * @returns { This } Returns the SideBarContainer instance.
      */
     @!APILevel[
         since: "22",
@@ -461,10 +471,10 @@ public class SideBarContainer <: CommonMethodComponent<SideBarContainer> & SideB
     }
 
     /**
-     * Sets the min length of sidebar.
+     * Sets the min length of sidebar. default value is 200vp
      *
-     * @param { ?Length } value
-     * @returns { This }
+     * @param { ?Length } value - The minimum width of the sidebar.
+     * @returns { This } Returns the SideBarContainer instance.
      */
     @!APILevel[
         since: "22",
@@ -479,10 +489,10 @@ public class SideBarContainer <: CommonMethodComponent<SideBarContainer> & SideB
     }
 
     /**
-     * Sets the max length of sidebar.
+     * Sets the max length of sidebar. default value is 280vp
      *
-     * @param { ?Length } value
-     * @returns { This }
+     * @param { ?Length } value - The maximum width of the sidebar.
+     * @returns { This } Returns the SideBarContainer instance.
      */
     @!APILevel[
         since: "22",
@@ -497,10 +507,10 @@ public class SideBarContainer <: CommonMethodComponent<SideBarContainer> & SideB
     }
 
     /**
-     * Sets whether to automatically hide when drag sidebar width is less than the minimum width.
+     * Sets whether to automatically hide when drag sidebar width is less than the minimum width. default value is true
      *
-     * @param { ?Bool } value
-     * @returns { This }
+     * @param { ?Bool } value - Whether to automatically hide.
+     * @returns { This } Returns the SideBarContainer instance.
      */
     @!APILevel[
         since: "22",
@@ -514,10 +524,10 @@ public class SideBarContainer <: CommonMethodComponent<SideBarContainer> & SideB
     }
 
     /**
-     * Called when determining the location of the sidebar.
+     * Called when determining the location of the sidebar. default value is Start
      *
-     * @param { ?SideBarPosition } value
-     * @returns { This }
+     * @param { ?SideBarPosition } value - The position of the sidebar.
+     * @returns { This } Returns the SideBarContainer instance.
      */
     @!APILevel[
         since: "22",
@@ -533,8 +543,8 @@ public class SideBarContainer <: CommonMethodComponent<SideBarContainer> & SideB
     /**
      * Set divider style for sideBarContainer
      *
-     * @param { ?DividerStyle } value
-     * @returns { This }
+     * @param { ?DividerStyle } value - indicates the style of the divider or whether to show the divider.
+     * @returns { This } Returns the SideBarContainer instance.
      */
     @!APILevel[
         since: "22",
@@ -552,10 +562,10 @@ public class SideBarContainer <: CommonMethodComponent<SideBarContainer> & SideB
     }
 
     /**
-     * Sets the min length of content.
-     * 
-     * @param { ?Length } value
-     * @returns { This }
+     * Sets the min length of content. default value is 360vp
+     *
+     * @param { ?Length } value - min length of content.
+     * @returns { This } Returns the SideBarContainer instance.
      */
     @!APILevel[
         since: "22",

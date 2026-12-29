@@ -128,7 +128,7 @@ struct NativeDecorationStyleResult {
 ]
 public class DecorationStyleResult {
     /**
-     * The font decoration type.
+     * Font decoration.
      */
     @!APILevel[
         since: "22",
@@ -137,7 +137,7 @@ public class DecorationStyleResult {
     public var decorationType: ?TextDecorationType
 
     /**
-     * The font decoration color.
+     * Font decoration color.
      */
     @!APILevel[
         since: "22",
@@ -358,7 +358,7 @@ public class RichEditorTextStyleResult {
     public var fontFamily: String
 
     /**
-     * font decoration.
+     * Font decoration.
      */
     @!APILevel[
         since: "22",
@@ -727,7 +727,7 @@ struct NativeRichEditorSpanResult {
 }
 
 /**
- * Defines the span result.
+ * Defines the types of spans in rich editor.
  */
 @!APILevel[
     since: "22",
@@ -807,7 +807,7 @@ struct NativeRichEditorDeleteValue {
 }
 
 /**
- * Provides an interface for deleting value from text.
+ * Provides a class for deleting value from text.
  */
 @!APILevel[
     since: "22",
@@ -908,6 +908,7 @@ func parseNativeRichEditorDeleteValue(value: NativeRichEditorDeleteValue): RichE
 public class TextRange {
     /**
      * Start offset.
+     * @default 0
      */
     @!APILevel[
         since: "22",
@@ -916,7 +917,9 @@ public class TextRange {
     public var start: ?Int32
 
     /**
-     * End offset.
+     * End offset, the default value is text length.
+     *
+     * @default text length
      */
     @!APILevel[
         since: "22",
@@ -1008,7 +1011,7 @@ public class RichEditor <: CommonMethodComponent<RichEditor> & RichEditorAttribu
     /**
      * Define custom keyboard.
      *
-     * @param { ?CustomBuilder } value
+     * @param { ?CustomBuilder } value - Set up a custom keyboard of RichEditor.
      * @returns { This }
      */
     @!APILevel[
@@ -1026,7 +1029,7 @@ public class RichEditor <: CommonMethodComponent<RichEditor> & RichEditorAttribu
     /**
      * Bind to the selection menu.
      *
-     * @param { ?RichEditorSpanType } [spanType] - Indicates the type of selection menu. The default value is RichEditorSpanType.TEXT.
+     * @param { ?RichEditorSpanType } [spantype] - Indicates the type of selection menu. The default value is RichEditorSpanType.TEXT.
      * @param { ?CustomBuilder } content - Indicates the content of selection menu.
      * @param { ?ResponseType } [responseType] - Indicates response type of selection menu. The default value is ResponseType.LongPress.
      * @param { ?SelectionMenuOptions } options - Indicates the options of selection menu.
@@ -1060,7 +1063,7 @@ public class RichEditor <: CommonMethodComponent<RichEditor> & RichEditorAttribu
     /**
      * Allow replication.
      *
-     * @param { ?CopyOptions } value
+     * @param { ?CopyOptions } value - Indicates the type of copy option. The default value is CopyOptions.LocalDevice.
      * @returns { This }
      */
     @!APILevel[
@@ -1077,7 +1080,7 @@ public class RichEditor <: CommonMethodComponent<RichEditor> & RichEditorAttribu
     /**
      * Called when on ready.
      *
-     * @param { ?VoidCallback } callback
+     * @param { ?VoidCallback } callback - The triggered function when rich editor is ready.
      * @returns { This }
      */
     @!APILevel[
@@ -1094,7 +1097,7 @@ public class RichEditor <: CommonMethodComponent<RichEditor> & RichEditorAttribu
     /**
      * Get text value information when about to input.
      *
-     * @param { ?Callback<RichEditorInsertValue, Bool> } callback
+     * @param { ?Callback<RichEditorInsertValue, Bool> } callback - The triggered function when text content is about to insert.
      * @returns { This }
      */
     @!APILevel[
@@ -1122,8 +1125,8 @@ public class RichEditor <: CommonMethodComponent<RichEditor> & RichEditorAttribu
     /**
      * Get text value information when completed input.
      *
-     * @param { ?Callback<RichEditorTextSpanResult, Unit> } callback
-     * @returns { RichEditor }
+     * @param { ?Callback<RichEditorTextSpanResult, Unit> } callback - The triggered function when text content has been inserted.
+     * @returns { This }
      */
     @!APILevel[
         since: "22",
@@ -1144,7 +1147,7 @@ public class RichEditor <: CommonMethodComponent<RichEditor> & RichEditorAttribu
     /**
      * Notify that the deletion has been completed.
      *
-     * @param { ?VoidCallback } callback
+     * @param { ?VoidCallback } callback  - The triggered function when text content has been deleted.
      * @returns { This }
      */
     @!APILevel[
@@ -1162,7 +1165,7 @@ public class RichEditor <: CommonMethodComponent<RichEditor> & RichEditorAttribu
     /**
      * Get text value information when about to delete.
      *
-     * @param { ?Callback<RichEditorDeleteValue, Bool> } callback
+     * @param { ?Callback<RichEditorDeleteValue, Bool> } callback - The triggered function when text content is about to delete.
      * @returns { This }
      */
     @!APILevel[
@@ -1184,7 +1187,7 @@ public class RichEditor <: CommonMethodComponent<RichEditor> & RichEditorAttribu
     /**
      * Called when the content is selected.
      *
-     * @param { ?Callback<RichEditorSelection, Unit> } callback
+     * @param { ?Callback<RichEditorSelection, Unit> } callback  - The triggered function when select text.
      * @returns { This }
      */
     @!APILevel[
@@ -1205,7 +1208,7 @@ public class RichEditor <: CommonMethodComponent<RichEditor> & RichEditorAttribu
     /**
      * Defines onPaste callback.
      *
-     * @param { ?PasteEventCallback } callback
+     * @param { ?PasteEventCallback } callback - Executed when a paste operation is performed.
      * @returns { This }
      */
     @!APILevel[
@@ -1226,7 +1229,7 @@ public class RichEditor <: CommonMethodComponent<RichEditor> & RichEditorAttribu
     /**
      * Called after text changed.
      *
-     * @param { ?OnDidChangeCallback } callback
+     * @param { ?OnDidChangeCallback } callback - The triggered function after content changed.
      * @returns { This }
      */
     @!APILevel[

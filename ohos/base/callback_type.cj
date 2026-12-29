@@ -26,6 +26,6 @@ public type VoidCallback = () -> Unit
  * Defines the callback.
  *
  * @param { T } data - The input data
- * @returns { V } - The result of the callback
+ * @returns { V } The result of the callback.
  */
 public type Callback<T, V> = (T) -> V

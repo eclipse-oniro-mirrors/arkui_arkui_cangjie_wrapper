@@ -437,7 +437,13 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
     }
 
     /**
-     * Set the attributes specified the gradient to use inside shapes.
+     * Attributes that describe the fill color and style. The options are as follows:
+     *
+     * string: Color String.
+     * number: Indicates the color with number.
+     * CanvasGradient: Color gradient object.
+     * CanvasPattern: Template object.
+     * @default 0x000000 (black)
      */
     @!APILevel[
         since: "22",
@@ -470,6 +476,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
 
     /**
      * Line thickness attribute. The value cannot be 0 or a negative number.
+     * @default 1.px
      */
     @!APILevel[
         since: "22",
@@ -489,7 +496,13 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
     }
 
     /**
-     * Set the attributes specified the color to use for the strokes (outlines) around shapes.
+     * Attributes of the stroke color and style. The options are as follows:
+     *
+     * string: Color String.
+     * number: Indicates the color with number.
+     * CanvasGradient: Color gradient object.
+     * CanvasPattern: Template object.
+     * @default 0x000000 (black)
      */
     @!APILevel[
         since: "22",
@@ -574,6 +587,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
 
     /**
      * The value of this parameter cannot be 0 or a negative number.
+     * @default 10.px
      */
     @!APILevel[
         since: "22",
@@ -593,7 +607,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
     }
 
     /**
-     * Set the font style.
+     * Set the text style.
      */
     @!APILevel[
         since: "22",
@@ -687,6 +701,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
     /**
      * Transparency. The value ranges from 0.0 (completely transparent) to 1.0 (completely opaque).
      * If the value is out of range, the assignment is invalid.
+     * @default 1.0
      */
     @!APILevel[
         since: "22",
@@ -732,6 +747,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
 
     /**
      * Dotted line offset attribute.
+     * @default 0.0
      */
     @!APILevel[
         since: "22",
@@ -751,7 +767,22 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
     }
 
     /**
-     * Type of composition operation applied when drawing a new shape。
+     * Type of composition operation applied when drawing a new shape. The following types are supported:
+     * source-over: (Default) Draws a new drawing on top of an existing canvas context.
+     * source-in: The new drawing is drawn only where the new drawing overlaps the target canvas.
+     * Everything else is transparent.
+     * source-out: Draws a new drawing where it does not overlap with the existing canvas content.
+     * source-atop: The new drawing is drawn only where it overlaps the content of the existing canvas.
+     * destination-over: Draws a new graphic behind the existing canvas content.
+     * destination-in: Existing canvas content remains where the new drawing overlaps the existing canvas content.
+     * Everything else is transparent.
+     * destination-out: Existing content remains where the new drawing does not overlap.
+     * destination-atop: The existing canvas retains only the part that overlaps with the new drawing,
+     * which is drawn behind the canvas content.
+     * lighter: The color of two overlapping shapes is determined by adding the color values.
+     * copy: Only new graphics are displayed.
+     * xor: In the image, those overlaps and other places outside of the normal drawing are transparent.
+     * @default source-over
      */
     @!APILevel[
         since: "22",
@@ -787,6 +818,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
 
     /**
      * Shadow blur radius. The value cannot be a negative number.
+     * @default 0.0
      */
     @!APILevel[
         since: "22",
@@ -807,6 +839,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
 
     /**
      * Shadow color.
+     * @default transparent black
      */
     @!APILevel[
         since: "22",
@@ -827,6 +860,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
 
     /**
      * Horizontal offset distance of the shadow.
+     * @default 0.0
      */
     @!APILevel[
         since: "22",
@@ -847,6 +881,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
 
     /**
      * Vertical offset distance of the shadow.
+     * @default 0.0
      */
     @!APILevel[
         since: "22",
@@ -868,6 +903,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
     /**
      * Specifies whether to smooth the image. The value true indicates that the image is smooth.
      *    The value false indicates that the image is not smooth.
+     * @default true
      */
     @!APILevel[
         since: "22",
@@ -888,6 +924,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
 
     /**
      * Smoothness level of the current image.
+     * @default low
      */
     @!APILevel[
         since: "22",
@@ -916,6 +953,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
 
     /**
      * Text drawing direction.
+     * @default inherit
      */
     @!APILevel[
         since: "22",
@@ -944,22 +982,24 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
 
     /**
      * Provides filter effects such as blur and grayscale. You can set the following filter effects:
-     * blur(<length>): Adds a Gaussian blur effect to the drawing.
-     * brightness(<percentage>): Provides a linear multiplication for the drawing and adjusts the brightness level.
-     * contrast(<percentage>): Adjusts the contrast of the image. When the value is 0%, the image is completely black.
-     *    When the value is 100%, there is no change in the image.
-     * grayscale(<percentage>): Converts the image to a gray image. When the value is 100%, the image is completely gray.
-     *    When the value is 0%, there is no change in the image.
-     * hue-rotate(<degree>): Perform color rotation on an image. When the value is 0 degrees, there is no change in the image.
-     * invert(<percentage>): Inverted image (representing the effect of a photographic negative). When the value is 100%,
-     *    the image is completely inverted. When the value is 0%, there is no change in the image.
-     * opacity(<percentage>): Transparency of the image. At 0%, the image is completely transparent.
-     *    When the value is 100%, there is no change in the image.
-     * saturate(<percentage>): Perform saturation processing on the image. At 0%, the image is completely un-saturated.
-     *    When the value is 100%, there is no change in the image.
-     * sepia(<percentage>): The image is sepia (nostalgic style). At 100%, the image turns completely sepia.
-     *    When the value is 0%, there is no change in the image.
-     * none: Turn off filter effects.
+     * blur(): Adds a Gaussian blur effect to the drawing
+     * brightness(): Provides a linear multiplication for the drawing and adjusts the brightness level.
+     * contrast(): Adjusts the contrast of the image. When the value is 0%, the image is completely black.
+     * When the value is 100%, there is no change in the image.
+     * grayscale(): Converts the image to a gray image. When the value is 100%, the image is completely gray.
+     * When the value is 0%, there is no change in the image.
+     * hue-rotate(): Perform color rotation on an image. When the value is 0 degrees, there is no change in the image.
+     * invert(): Inverted image (representing the effect of a photographic negative). When the value is 100%,
+     * the image is completely inverted. When the value is 0%, there is no change in the image.
+     * opacity(): Transparency of the image. At 0%, the image is completely transparent.
+     * When the value is 100%, there is no change in the image.
+     * saturate(): Perform saturation processing on the image. At 0%, the image is completely un-saturated.
+     * When the value is 100%, there is no change in the image.
+     * sepia(): The image is sepia (nostalgic style). At 100%, the image turns completely sepia.
+     * When the value is 0%, there is no change in the image.
+     * none: Turn off filter effects
+     *
+     * @default none
      */
     @!APILevel[
         since: "22",
@@ -1040,7 +1080,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
      * @param { String } text - Text string to be drawn.
      * @param { Float64 } x - The x-axis coordinate of the start point of the text.
      * @param { Float64 } y - The y-axis coordinate of the start point of the text.
-     * @param { ?Float64 } maxWidth - Maximum width of the drawing.
+     * @param { Option<Float64> } [maxWidth] - Maximum width of the drawing.
      */
     @!APILevel[
         since: "22",
@@ -1411,7 +1451,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
     /**
      * Sets the currently created path as the current clipping path.
      *
-     * @param { ?CanvasFillRule } fillRule - Algorithm rule.
+     * @param { ?CanvasFillRule } [fillRule] - Algorithm rule. For details, see CanvasFillRule
      */
     @!APILevel[
         since: "22",
@@ -1479,8 +1519,8 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
     }
 
     /**
-     * Adds 2D transformation effects, including rotation, translation, and scaling.
-     * The current transformation matrix will not be overwritten. Multiple transformations will be superimposed.
+     * Adds the 2D transformation effect, including rotation, translation, and scaling,
+     *    and overwrites the current transformation matrix.
      *
      * @param { Float64 } a - Horizontal Zoom.
      * @param { Float64 } b - Vertical Tilt.
@@ -1514,8 +1554,8 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
         }
     }
     /**
-     * Adds the 2D transformation effect, including rotation, translation, and scaling,
-     *    and overwrites the current transformation matrix.
+     * Adds 2D transformation effects, including rotation, translation, and scaling.
+     * The current transformation matrix will not be overwritten. Multiple transformations will be superimposed.
      *
      * @param { Float64 } a - Horizontal Zoom.
      * @param { Float64 } b - Vertical Tilt.
@@ -1961,7 +2001,8 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
     }
 
     /**
-     * Which is bound to the height of the specified canvas. The value is read-only.
+     * The default value is 0, which is bound to the height of the specified canvas. The value is read-only.
+     *
      * @default 0
      */
     @!APILevel[
@@ -1977,7 +2018,8 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
     }
 
     /**
-     * Which is bound to the width of the specified canvas. The value is read-only.
+     * The default value is 0, which is bound to the width of the specified canvas. The value is read-only.
+     *
      * @default 0
      */
     @!APILevel[
@@ -2079,7 +2121,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
      *
      * @param { ?Float64 } sw - Width of the ImageData object.
      * @param { ?Float64 } sh - Height of the ImageData object.
-     * @returns { ImageData } - The created empty ImageData object.
+     * @returns { ImageData } The created empty ImageData object.
      */
     @!APILevel[
         since: "22",
@@ -2135,7 +2177,7 @@ public class CanvasRenderingContext2D <: RemoteDataLite {
     /**
      * Draws the specified ImageData object onto the canvas.
      *
-     * @param { ImageData } imagedata - ImageData object to be drawn.
+     * @param { ImageData } imageData - ImageData object to be drawn.
      * @param { Length } dx - Position offset of the source image data in the target canvas (the offset in the x-axis direction).
      * @param { Length } dy - Position offset of the source image data in the target canvas (the offset in the y-axis direction).
      */

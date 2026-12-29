@@ -115,10 +115,10 @@ public class Rect <: CommonShapeMethodComponent<Rect> & RectAttribute {
         this
     }
     /**
-     * Set the corner radius size.
-     * Configures the radius of all rectangle corners with a single value.
+     * Sets the radius of the corner around the menu.
+     * When the radius is more than the menu width, the default border radius is used.
      *
-     * @param { ?Length } value - Radius of the rectangle corners.
+     * @param { ?Length } value - the border radius.
      * @returns { This } Returns the Rect instance.
      */
     @!APILevel[

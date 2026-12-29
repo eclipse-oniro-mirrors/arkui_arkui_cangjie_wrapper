@@ -160,7 +160,7 @@ protected struct NativeOptionCArrInt32 {
  * Define syscap function.
  *
  * @param { String } syscap - System Capability to be determined
- * @returns { Bool } - True if the system capability is available, false otherwise
+ * @returns { Bool } True if the system capability is available, false otherwise.
  */
 @!APILevel[
     since: "22",

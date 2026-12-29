@@ -44,7 +44,7 @@ foreign {
 public class ImageData <: RemoteDataLite {
     private var isValid_ = false
     /**
-     * Width of the image.
+     * The width of the image source.
      */
     @!APILevel[
         since: "22",
@@ -62,7 +62,7 @@ public class ImageData <: RemoteDataLite {
     }
 
     /**
-     * Height of the image.
+     * The height of the image source.
      */
     @!APILevel[
         since: "22",

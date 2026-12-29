@@ -135,7 +135,7 @@ public class NavDestination <: CommonMethodComponent<NavDestination> & NavDestin
     }
 
     /**
-     * Invoked before sub-components of NavDestination are created.
+     * Called when the NavDestination component is about to build a child component
      *
      * @param { ?Callback<NavDestinationContext, Unit> } callback
      * - Indicates callback that invoked before sub-components of NavDestination are created.
@@ -233,7 +233,7 @@ public class NavDestination <: CommonMethodComponent<NavDestination> & NavDestin
     /**
      * Specifies whether to hide the title bar.
      *
-     * @param { ?Bool } value - Indicates whether to hide the title bar.
+     * @param { ?Bool } value - Default value: false . true : Hide the title bar. false : Show the title bar
      * @returns { This }
      */
     @!APILevel[

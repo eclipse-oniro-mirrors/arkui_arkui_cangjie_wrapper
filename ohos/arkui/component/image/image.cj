@@ -101,7 +101,7 @@ foreign {
 ]
 public class ImageError {
     /**
-     * Component width.
+     * The width of the component source.
      */
     @!APILevel[
         since: "22",
@@ -109,7 +109,7 @@ public class ImageError {
     ]
     public var componentWidth: Float64
     /**
-     * Component height.
+     * The height of the component source.
      */
     @!APILevel[
         since: "22",
@@ -117,7 +117,7 @@ public class ImageError {
     ]
     public var componentHeight: Float64
     /**
-     * ImageError Message.
+     * Content of the popup message.
      */
     @!APILevel[
         since: "22",
@@ -137,7 +137,7 @@ public class ImageError {
 }
 
 /**
- * Contains details about a successfully loaded image, including dimensions and loading status.
+ * The information about the successfully loaded image.
  */
 @!APILevel[
     since: "22",

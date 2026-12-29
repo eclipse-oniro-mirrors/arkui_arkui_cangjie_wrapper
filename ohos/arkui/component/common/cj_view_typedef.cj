@@ -31,6 +31,7 @@ protected const INVALID_CALLBACK_ID = 0
 
 /**
  * Defines modal transition type.
+ * This enum specifies the animation type for modal transitions.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -40,6 +41,7 @@ protected const INVALID_CALLBACK_ID = 0
 public enum ModalTransition {
     /**
      * Use default animation.
+     * Upward animation when entering and downward animation when exiting.
      */
     @!APILevel[
         since: "22",
@@ -48,6 +50,7 @@ public enum ModalTransition {
     Default |
     /**
      * No transition animation for the modal.
+     * The modal appears or disappears instantly without animation.
      */
     @!APILevel[
         since: "22",
@@ -55,7 +58,7 @@ public enum ModalTransition {
     ]
     None |
     /**
-     * Use alpha animation.
+     * Opacity gradient animation for the modal.
      */
     @!APILevel[
         since: "22",
@@ -75,6 +78,7 @@ public enum ModalTransition {
 
 /**
  * Defines sheet size type.
+ * This enum specifies the size options for sheet components.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -83,7 +87,8 @@ public enum ModalTransition {
 ]
 public enum SheetSize {
     /**
-     * The sheet height is half of the screen height.
+     * The sheet height is medium.
+     * Typically represents a sheet that covers a medium portion of the screen.
      */
     @!APILevel[
         since: "22",
@@ -91,7 +96,7 @@ public enum SheetSize {
     ]
     Medium |
     /**
-     * The sheet height is half of the screen height.
+     * The sheet height is almost the screen height
      */
     @!APILevel[
         since: "22",
@@ -99,7 +104,7 @@ public enum SheetSize {
     ]
     Large |
     /**
-     * The sheet height is half of the screen height.
+     * The sheet height automatically adapts to the content.
      */
     @!APILevel[
         since: "22",
@@ -119,6 +124,7 @@ public enum SheetSize {
 
 /**
  * Defines the sheet type.
+ * This enum specifies the display type of sheet components.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -128,6 +134,7 @@ public enum SheetSize {
 public enum SheetType {
     /**
      * Bottom sheet.
+     * The sheet appears from the bottom of the screen.
      */
     @!APILevel[
         since: "22",
@@ -136,6 +143,7 @@ public enum SheetType {
     Bottom |
     /**
      * Center sheet.
+     * The sheet appears in the center of the screen.
      */
     @!APILevel[
         since: "22",
@@ -143,7 +151,7 @@ public enum SheetType {
     ]
     Center |
     /**
-     * Popup sheet. The popup sheet cannot be dismissed with a pull-down gesture.
+     * Defines popup sheet type.
      */
     @!APILevel[
         since: "22",
@@ -181,6 +189,7 @@ public enum SheetType {
 
 /**
  * Defines the options of blur
+ * Configuration options for blur effects.
  */
 @!APILevel[
     since: "22",
@@ -188,7 +197,7 @@ public enum SheetType {
 ]
 public class BlurOptions {
     /**
-     * Fuzzy gray scale parameter
+     * Fuzzy gray scale parameter.The range of values for the two parameters is [0, 127].
      */
     @!APILevel[
         since: "22",
@@ -220,7 +229,8 @@ public class BlurOptions {
 public class ForegroundBlurStyleOptions {
     /**
      * Color mode used for the foreground blur.
-     * <br>Default value: **ThemeColorMode.System**.
+     *
+     * @default ThemeColorMode.System
      */
     @!APILevel[
         since: "22",
@@ -230,7 +240,7 @@ public class ForegroundBlurStyleOptions {
 
     /**
      * Adaptive color mode.
-     * <br>Default value: **AdaptiveColor.Default**.
+     * @default AdaptiveColor.Default.
      */
     @!APILevel[
         since: "22",
@@ -240,6 +250,8 @@ public class ForegroundBlurStyleOptions {
 
     /**
      * Defines the options of blur.
+     *
+     * @default BlurOptions([0.0, 0.0])
      */
     @!APILevel[
         since: "22",
@@ -249,8 +261,10 @@ public class ForegroundBlurStyleOptions {
 
     /**
      * Foreground blur scale.
-     * <br>Default value: **1.0**.
-     * <br>Value range: [0.0, 1.0].
+     * Default value: **1.0**.
+     * Value range: [0.0, 1.0].
+     *
+     * @default 1.0
      */
     @!APILevel[
         since: "22",
@@ -284,7 +298,7 @@ public class ForegroundBlurStyleOptions {
 }
 
 /**
- * Defines the popup options.
+ * Configuration options for popup buttons.
  */
 @!APILevel[
     since: "22",
@@ -311,7 +325,7 @@ public class PopupButton {
 }
 
 /**
- * Popup state change param.
+ * Popup state change param
  */
 @!APILevel[
     since: "22",
@@ -320,7 +334,6 @@ public class PopupButton {
 public class PopupStateChangeParam {
     /**
      * is Visible.
-     * Anonymous Object Rectification.
      */
     @!APILevel[
         since: "22",
@@ -378,7 +391,7 @@ public class PopupOptions {
     public var secondaryButton: ?PopupButton
 
     /**
-     * on State Change.
+     * Callback for the popup status change event
      */
     @!APILevel[
         since: "22",
@@ -396,7 +409,26 @@ public class PopupOptions {
     public var messageOptions: ?PopupMessageOptions
 
     /**
-     * The offset of the sharp corner of popup.
+     * Offset of the arrow relative to the context menu. The offset settings take effect only when the value is valid,
+     * can be converted to a number greater than 0, and does not cause the arrow to extend beyond the safe area of
+     * the context menu.
+     * NOTE:
+     * The safe distance of the arrow from the four sides of the menu is the sum of the menu's corner radius and
+     * half the width of the arrow. The value of placement determines whether the offset is horizontal or vertical.
+     * When the arrow is in the horizontal direction of the menu, the offset is the distance from the arrow to the
+     * leftmost arrow's safe distance. When the arrow is in the vertical direction of the menu, the offset is the
+     * distance from the arrow to the topmost arrow's safe distance. The default position where the arrow is
+     * displayed varies with the value of placement: Without any avoidance by the menu, when placement is set to
+     * Placement.Top or Placement.Bottom, the arrow is displayed horizontally and is centered by default; when
+     * placement is set to Placement.Left or Placement.Right, the arrow is displayed vertically and is centered by
+     * default; when placement is set to Placement.TopLeft or Placement.BottomLeft, the arrow is displayed
+     * horizontally by default, and the distance from the arrow to the left edge of the menu is the arrow's safe
+     * distance; when placement is set to Placement.TopRight or Placement.BottomRight, the arrow is displayed
+     * horizontally by default, and the distance from the arrow to the right edge of the menu is the arrow's safe
+     * distance; when placement is set to Placement.LeftTop or Placement.RightTop, the arrow is displayed vertically
+     * by default, and the distance from the arrow to the top edge of the menu is the arrow's safe distance; when
+     * placement is set to Placement.LeftBottom or Placement.RightBottom, the arrow is displayed vertically by
+     * default, and the distance from the arrow to the bottom edge of the menu is the arrow's safe distance.
      */
     @!APILevel[
         since: "22",
@@ -406,6 +438,8 @@ public class PopupOptions {
 
     /**
      * Whether to display in the sub window.
+     *
+     * @default false
      */
     @!APILevel[
         since: "22",
@@ -415,6 +449,7 @@ public class PopupOptions {
 
     /**
      * Whether to apply a mask to the popup.
+     * The value true means to apply a transparent mask to the popup, false means not to apply a mask to the popup,
      * and a color value means to apply a mask in the corresponding color to the popup.
      */
     @!APILevel[
@@ -433,8 +468,8 @@ public class PopupOptions {
     public var targetSpace: ?Length
 
     /**
-     * The placement of popup.
-     * Supports all positions defined in Placement.
+     * The placement of popup. Supports all positions defined in Placement.
+     * @default Placement.Bottom.
      */
     @!APILevel[
         since: "22",
@@ -443,7 +478,24 @@ public class PopupOptions {
     public var placement: ?Placement
 
     /**
-     * Sets the position offset of the popup.
+     * Offset for showing the context menu, which should not cause the menu to extend beyond the screen.
+     * NOTE:
+     * When the menu is displayed relative to the parent component area, the width or height of the area is
+     * automatically counted into the offset based on the placement attribute of the menu. When the menu is
+     * displayed above the parent component (that is, placement is set to Placement.TopLeft, Placement.Top, or
+     * Placement.TopRight), a positive value of x indicates rightward movement relative to the parent component,
+     * and a positive value of y indicates upward movement. When the menu is displayed below the parent component
+     * (that is, placement is set to Placement.BottomLeft, Placement.Bottom, or Placement.BottomRight), a positive
+     * value of x indicates rightward movement relative to the parent component, and a positive value of y indicates
+     * downward movement. When the menu is displayed on the left of the parent component (that is, placement is set
+     * to Placement.LeftTop, Placement.Left, or Placement.LeftBottom), a positive value of x indicates leftward
+     * movement relative to the parent component, and a positive value of y indicates downward movement. When the
+     * menu is displayed on the right of the parent component (that is, placement is set to Placement.RightTop,
+     * Placement.Right, or Placement.RightBottom), a positive value of x indicates rightward movement relative to
+     * the parent component, and a positive value of y indicates downward movement. If the display position of the
+     * menu is adjusted (different from the main direction of the initial placement value), the offset value is invalid.
+     *
+     * @default Position(x: 0, y: 0)
      */
     @!APILevel[
         since: "22",
@@ -452,7 +504,14 @@ public class PopupOptions {
     public var offset: ?Position
 
     /**
-     * whether show arrow.
+     * whether show arrow belong to the menu.
+     * NOTE:
+     * When enableArrow is true, an arrow is displayed in the position specified by placement.
+     * If placement is not set or its value is invalid, the arrow is displayed above the target.
+     * If the position is insufficient for holding the arrow, it is automatically adjusted.
+     * When enableArrow is None, no arrow is displayed.
+     *
+     * @default true
      */
     @!APILevel[
         since: "22",
@@ -461,7 +520,7 @@ public class PopupOptions {
     public var enableArrow: ?Bool
 
     /**
-     * Sets the position offset of the popup.
+     * Set the background color of the popup.
      */
     @!APILevel[
         since: "22",
@@ -470,7 +529,13 @@ public class PopupOptions {
     public var popupColor: ?ResourceColor
 
     /**
-     * Whether hide popup when click mask.
+     * Whether to automatically dismiss the popup when an operation is performed on the page.
+     * NOTE:
+     * To enable the popup to disappear upon a click on it, place a layout component in the builder place the
+     * component in the layout component, and modify the value of the bindPopup variable (show: boolean)
+     * in the onClick event of the layout component.
+     *
+     * @default true
      */
     @!APILevel[
         since: "22",
@@ -498,6 +563,7 @@ public class PopupOptions {
 
     /**
      * The width of the arrow.
+     * @default 16.vp
      */
     @!APILevel[
         since: "22",
@@ -507,6 +573,7 @@ public class PopupOptions {
 
     /**
      * The height of the arrow.
+     * @default 8.vp
      */
     @!APILevel[
         since: "22",
@@ -516,6 +583,7 @@ public class PopupOptions {
 
     /**
      * The round corners of the popup.
+     * @default 20.vp
      */
     @!APILevel[
         since: "22",
@@ -525,6 +593,7 @@ public class PopupOptions {
 
     /**
      * The style of popup Shadow.
+     * @default ShadowStyle.OuterDefaultMD
      */
     @!APILevel[
         since: "22",
@@ -533,7 +602,8 @@ public class PopupOptions {
     public var shadow: ?ShadowStyle
 
     /**
-     * Defines popup background blur Style
+     * Defines popup background blur Style.
+     * @default BlurStyle.ComponentUltraThick
      */
     @!APILevel[
         since: "22",
@@ -541,7 +611,7 @@ public class PopupOptions {
     ]
     public var backgroundBlurStyle: ?BlurStyle
     /**
-     * Defines the transition effect of popup opening and closing
+     * Defines the transition effect of popup opening and closing.
      */
     @!APILevel[
         since: "22",
@@ -560,6 +630,7 @@ public class PopupOptions {
 
     /**
      * Determine if popup can follow the target node when it has rotation or scale.
+     * @default false
      */
     @!APILevel[
         since: "22",
@@ -654,6 +725,7 @@ public class PopupOptions {
 
 /**
  * Defines the menu element.
+ * Represents an item in a menu.
  */
 @!APILevel[
     since: "22",
@@ -683,6 +755,7 @@ public class MenuElement {
 
 /**
  * Defines the custom popup options.
+ * Configuration options for custom popup components.
  */
 @!APILevel[
     since: "22",
@@ -691,10 +764,11 @@ public class MenuElement {
 public class CustomPopupOptions {
     /**
      * Popup builder.
-     * <br>The popup attribute is a universal attribute. A custom popup does not support display of another popup.
-     * <br>The position attribute cannot be used for the first-layer container in the builder.
-     * <br>If the position attribute is used, the popup will not be displayed.
-     * <br>If a custom component is used in the builder, the aboutToAppear and aboutToDisappear lifecycle callbacks
+     * NOTE:
+     * The popup attribute is a universal attribute. A custom popup does not support display of another popup.
+     * The position attribute cannot be used for the first-layer container in the builder.
+     * If the position attribute is used, the popup will not be displayed.
+     * If a custom component is used in the builder, the aboutToAppear and aboutToDisappear lifecycle callbacks
      * of the custom component are irrelevant to the visibility of the popup. As such, the lifecycle of the
      * custom component cannot be used to determine whether the popup is displayed or not.
      */
@@ -707,6 +781,7 @@ public class CustomPopupOptions {
     /**
      * Preferred position of the popup. If the set position is insufficient for holding the popup,
      * it will be automatically adjusted.
+     * @default Placement.Bottom.
      */
     @!APILevel[
         since: "22",
@@ -715,7 +790,7 @@ public class CustomPopupOptions {
     public var placement: ?Placement
 
     /**
-     * backgroundColor of popup.
+     * Background color of dialog.
      */
     @!APILevel[
         since: "22",
@@ -724,7 +799,13 @@ public class CustomPopupOptions {
     public var backgroundColor: ?Color
 
     /**
-     * Whether show arrow.
+     * whether show arrow belong to the menu.
+     * NOTE:
+     * When enableArrow is true, an arrow is displayed in the position specified by placement.
+     * If placement is not set or its value is invalid, the arrow is displayed above the target.
+     * If the position is insufficient for holding the arrow, it is automatically adjusted.
+     * When enableArrow is undefined, no arrow is displayed.
+     * @default false
      */
     @!APILevel[
         since: "22",
@@ -734,9 +815,11 @@ public class CustomPopupOptions {
 
     /**
      * Whether to automatically dismiss the popup when an operation is performed on the page.
-     * <br>To enable the popup to disappear upon a click on it, place a layout component in the builder place the
+     * To enable the popup to disappear upon a click on it, place a layout component in the builder place the
      * <Popup> component in the layout component, and modify the value of the bindPopup variable (show: boolean)
      * in the onClick event of the layout component.
+     *
+     * @default true
      */
     @!APILevel[
         since: "22",
@@ -744,7 +827,7 @@ public class CustomPopupOptions {
     ]
     public var autoCancel: ?Bool
     /**
-     * on State Change.
+     * Callback for the popup status change event.
      */
     @!APILevel[
         since: "22",
@@ -753,6 +836,8 @@ public class CustomPopupOptions {
     public var onStateChange: Option<(PopupStateChangeParam) -> Unit>
     /**
      * Color of the popup. To remove the background blur, set backgroundBlurStyle to BlurStyle.NONE.
+     *
+     * @default: 0x4d4d4d
      */
     @!APILevel[
         since: "22",
@@ -763,7 +848,7 @@ public class CustomPopupOptions {
      * The offset of the sharp corner of popup.
      *
      * Offset of the popup arrow relative to the popup. When the arrow is at the top or bottom of the popup:
-     * <br>The value 0 indicates that the arrow is located on the leftmost, and any other value indicates the distance
+     * The value 0 indicates that the arrow is located on the leftmost, and any other value indicates the distance
      * from the arrow to the leftmost; the arrow is centered by default. When the arrow is on the left or right
      * side of the popup: The value indicates the distance from the arrow to the top; the arrow is centered by
      * default. When the popup is displayed on either edge of the screen, it will automatically deviate leftward
@@ -777,6 +862,8 @@ public class CustomPopupOptions {
 
     /**
      * Whether to display in the sub window.
+     * Controls whether the popup appears in a separate window.
+     * @default false.
      */
     @!APILevel[
         since: "22",
@@ -784,7 +871,9 @@ public class CustomPopupOptions {
     ]
     public var showInSubWindow: ?Bool
     /**
-     * Whether to apply a mask to the popup.
+     * The mask to block gesture events of popup.
+     * When mask is set false, gesture events are not blocked.
+     * When mask is set true, gesture events are blocked and mask color is transparent.
      */
     @!APILevel[
         since: "22",
@@ -793,6 +882,7 @@ public class CustomPopupOptions {
     public var mask: ?Color
     /**
      * Sets the space of between the popup and target.
+     * @default 8.vp
      */
     @!APILevel[
         since: "22",
@@ -801,6 +891,7 @@ public class CustomPopupOptions {
     public var targetSpace: ?Length
     /**
      * Sets the position offset of the popup.
+     * @default Position(x: 0, y:0)
      */
     @!APILevel[
         since: "22",
@@ -809,6 +900,7 @@ public class CustomPopupOptions {
     public var offset: ?Position
     /**
      * Set the width of the popup.
+     * Controls the width of the popup.
      */
     @!APILevel[
         since: "22",
@@ -827,6 +919,10 @@ public class CustomPopupOptions {
     /**
      * Arrow thickness. If the arrow thickness exceeds the length of the edge minus twice the size of the popup
      * rounded corner, the arrow is not drawn.
+     * NOTE:
+     * This parameter cannot be set in percentage.
+     *
+     * @default 16.vp.
      */
     @!APILevel[
         since: "22",
@@ -835,6 +931,7 @@ public class CustomPopupOptions {
     public var arrowWidth: ?Length
     /**
      * The height of the arrow.
+     * @default 8.vp.
      */
     @!APILevel[
         since: "22",
@@ -842,7 +939,8 @@ public class CustomPopupOptions {
     ]
     public var arrowHeight: ?Length
     /**
-     * The round corners of the popup.
+     * Rounded corner radius of the popup.
+     * @default 20.vp
      */
     @!APILevel[
         since: "22",
@@ -851,6 +949,8 @@ public class CustomPopupOptions {
     public var radius: ?Length
     /**
      * The style of popup Shadow.
+     * Controls the shadow style of the popup.
+     * @default ShadowStyle.OuterDefaultMD
      */
     @!APILevel[
         since: "22",
@@ -859,6 +959,7 @@ public class CustomPopupOptions {
     public var shadow: ?ShadowStyle
     /**
      * Background blur style of the popup.
+     * @default BlurStyle.ComponentUltraThick
      */
     @!APILevel[
         since: "22",
@@ -866,7 +967,9 @@ public class CustomPopupOptions {
     ]
     public var backgroundBlurStyle: ?BlurStyle
     /**
-     * Set popup focusable.
+     * Set popup focusable
+     *
+     * @default true
      */
     @!APILevel[
         since: "22",
@@ -882,13 +985,15 @@ public class CustomPopupOptions {
     ]
     public var transition: Option<TransitionEffect>
     /**
-     * * Whether to perform dismissal event interception and interception callback.
+     * Whether to perform dismissal event interception and interception callback.
      * 1. If this parameter is set to false, the system does not respond to the dismissal event initiated by
      * touching the Back button, swiping left or right on the screen, or pressing the Esc key; and the system
      * dismisses the popup only when show is set to false. If this parameter is set to true, the system responds
      * to the dismissal event as expected.
      * 2. If this parameter is set to a function, the dismissal event is intercepted and the callback function
      * is executed.
+     * NOTE:
+     * No more onWillDismiss callback is allowed in an onWillDismiss callback.
      */
     @!APILevel[
         since: "22",
@@ -897,6 +1002,7 @@ public class CustomPopupOptions {
     public var onWillDismiss: Option<(DismissPopupAction) -> Unit>
     /**
      * Determine if popup can follow the target node when it has rotation or scale.
+     * @default false
      */
     @!APILevel[
         since: "22",
@@ -987,6 +1093,7 @@ public class CustomPopupOptions {
 
 /**
  * Defines the options of popup message.
+ * Configuration options for popup message styling.
  */
 @!APILevel[
     since: "22",
@@ -1002,7 +1109,7 @@ public class PopupMessageOptions {
     ]
     public var textColor: ?ResourceColor
     /**
-     * Sets the color of popup text.
+     * Sets the font of popup text.
      */
     @!APILevel[
         since: "22",
@@ -1027,6 +1134,7 @@ public class PopupMessageOptions {
 
 /**
  * Defines the OverlayOffset.
+ * Represents offset values for overlay positioning.
  */
 @!APILevel[
     since: "22",
@@ -1034,7 +1142,7 @@ public class PopupMessageOptions {
 ]
 public class OverlayOffset {
     /**
-     * Defines x.
+     * Coordinate x of the Position.
      */
     @!APILevel[
         since: "22",
@@ -1042,7 +1150,7 @@ public class OverlayOffset {
     ]
     public var x: ?Float64
     /**
-     * Defines y.
+     * Coordinate y of the Position.
      */
     @!APILevel[
         since: "22",
@@ -1068,6 +1176,7 @@ public class OverlayOffset {
 
 /**
  * Defines the border width property.
+ * Represents border width values for each edge of a component.
  */
 @!APILevel[
     since: "22",
@@ -1075,7 +1184,10 @@ public class OverlayOffset {
 ]
 public class EdgeWidths {
     /**
-     * top property.
+     * top property. value range (-∞, ∞)
+     * If value > 0, expand outward elements. Else first shrink by value and then expand outward pixels.
+     *
+     * @default 0
      */
     @!APILevel[
         since: "22",
@@ -1083,7 +1195,10 @@ public class EdgeWidths {
     ]
     public var top: ?Length
     /**
-     * right property.
+     * right property. value range (-∞, ∞)
+     * If value > 0, expand outward elements. Else first shrink by value and then expand outward pixels.
+     *
+     * @default 0
      */
     @!APILevel[
         since: "22",
@@ -1091,7 +1206,10 @@ public class EdgeWidths {
     ]
     public var right: ?Length
     /**
-     * bottom property.
+     * bottom property. value range (-∞, ∞)
+     * If value > 0, expand outward elements. Else first shrink by value and then expand outward pixels.
+     *
+     * @default 0
      */
     @!APILevel[
         since: "22",
@@ -1099,7 +1217,10 @@ public class EdgeWidths {
     ]
     public var bottom: ?Length
     /**
-     * left property.
+     * left property. value range (-∞, ∞)
+     * If value > 0, expand outward elements. Else first shrink by value and then expand outward pixels.
+     *
+     * @default 0
      */
     @!APILevel[
         since: "22",
@@ -1128,6 +1249,7 @@ public class EdgeWidths {
 
 /**
  * Overlay module options.
+ * Base class for overlay-related configuration options.
  */
 @!APILevel[
     since: "22",
@@ -1187,6 +1309,7 @@ public open class BindOptions {
 
 /**
  * Component content cover options.
+ * Configuration options for content cover components.
  */
 @!APILevel[
     since: "22",
@@ -1269,6 +1392,7 @@ public class ContentCoverOptions <: BindOptions {
 
 /**
  * Component sheet dismiss.
+ * Provides functionality to dismiss a sheet component.
  */
 @!APILevel[
     since: "22",
@@ -1279,6 +1403,7 @@ public class SheetDismiss {
 
     /**
      * Defines sheet dismiss function.
+     * Programmatically dismisses the sheet.
      */
     @!APILevel[
         since: "22",
@@ -1293,6 +1418,7 @@ public class SheetDismiss {
 
 /**
  * Defines sheet spring back action.
+ * Provides functionality for spring back animations in sheet components.
  */
 @!APILevel[
     since: "22",
@@ -1303,6 +1429,7 @@ public class SpringBackAction {
 
     /**
      * Defines spring back function.
+     * Triggers a spring back animation.
      */
     @!APILevel[
         since: "22",
@@ -1317,6 +1444,7 @@ public class SpringBackAction {
 
 /**
  * Define the display mode of the sheet.
+ * This enum specifies how sheets are displayed in the UI.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -1327,6 +1455,7 @@ public enum SheetMode {
     /**
      * The sheet is displayed at the top of the window corresponding to the current **UIContext** instance,
      * above all pages. It is displayed at the same level as dialog boxes.
+     * Overlay mode displays the sheet above all other content.
      */
     @!APILevel[
         since: "22",
@@ -1336,6 +1465,15 @@ public enum SheetMode {
     |
     /**
      * The sheet is displayed at the top of the current page.
+     * NOTECurrently, the sheet can only be mounted on a **Page**
+     * or **NavDestination** node, with priority given to the **NavDestination**
+     * node if it is present. This means that, the sheet can only be displayed at
+     * the top of these two types of pages. In this mode, new pages can overlay
+     * the sheet, and when the user returns to the previous page, the sheet remains
+     * present without losing its content. In this mode, you must ensure that
+     * the target page node, such as the **Page** node, has been attached to the tree
+     * before bringing up the sheet; otherwise, the sheet will not be able to be
+     * attached to the corresponding page node.
      */
     @!APILevel[
         since: "22",
@@ -1365,6 +1503,7 @@ public enum SheetMode {
 
 /**
  * Define the scroll size mode of the sheet.
+ * This enum specifies how sheet size changes during scrolling.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -1374,6 +1513,7 @@ public enum SheetMode {
 public enum ScrollSizeMode {
     /**
      * Sheet change scroll size after the slide ends.
+     * Size changes occur after scrolling completes.
      */
     @!APILevel[
         since: "22",
@@ -1383,6 +1523,7 @@ public enum ScrollSizeMode {
     |
     /**
      * Sheet change scroll size during the sliding process.
+     * Size changes occur continuously during scrolling.
      */
     @!APILevel[
         since: "22",
@@ -1430,6 +1571,7 @@ func parseShadowOptions(shadowOptions: ShadowOptions): NativeShadow {
 
 /**
  * Component sheet options.
+ * Configuration options for sheet components.
  */
 @!APILevel[
     since: "22",
@@ -1717,6 +1859,7 @@ public class SheetOptions <: BindOptions {
 
 /**
  * Defines the data type of the interface restriction.
+ * Represents a rectangular area with position and dimensions.
  */
 @!APILevel[
     since: "22",
@@ -1725,6 +1868,7 @@ public class SheetOptions <: BindOptions {
 public class Rectangle {
     /**
      * x:Horizontal coordinate.
+     * X position of the rectangle's top-left corner.
      */
     @!APILevel[
         since: "22",
@@ -1734,6 +1878,7 @@ public class Rectangle {
 
     /**
      * y:Vertical axis coordinate.
+     * Y position of the rectangle's top-left corner.
      */
     @!APILevel[
         since: "22",
@@ -1743,6 +1888,7 @@ public class Rectangle {
 
     /**
      * Sets the width of the current touchRect.
+     * Width of the rectangle.
      */
     @!APILevel[
         since: "22",
@@ -1752,6 +1898,7 @@ public class Rectangle {
 
     /**
      * Sets the height of the current touchRect.
+     * Height of the rectangle.
      */
     @!APILevel[
         since: "22",
@@ -1825,6 +1972,7 @@ class MenuActionData <: FFIData {
 
 /**
  * Component popup dismiss
+ * Provides functionality to dismiss a popup with a reason.
  */
 @!APILevel[
     since: "22",
@@ -1866,7 +2014,24 @@ public class DismissPopupAction {
 ]
 public class ContextMenuOptions {
     /**
-     * Sets the position offset of the context menu window.
+     * Offset for showing the context menu, which should not cause the menu to extend beyond the screen.
+     * NOTE:
+     * When the menu is displayed relative to the parent component area, the width or height of the area is
+     * automatically counted into the offset based on the placement attribute of the menu. When the menu is
+     * displayed above the parent component (that is, placement is set to Placement.TopLeft, Placement.Top, or
+     * Placement.TopRight), a positive value of x indicates rightward movement relative to the parent component,
+     * and a positive value of y indicates upward movement. When the menu is displayed below the parent component
+     * (that is, placement is set to Placement.BottomLeft, Placement.Bottom, or Placement.BottomRight), a positive
+     * value of x indicates rightward movement relative to the parent component, and a positive value of y indicates
+     * downward movement. When the menu is displayed on the left of the parent component (that is, placement is set
+     * to Placement.LeftTop, Placement.Left, or Placement.LeftBottom), a positive value of x indicates leftward
+     * movement relative to the parent component, and a positive value of y indicates downward movement. When the
+     * menu is displayed on the right of the parent component (that is, placement is set to Placement.RightTop,
+     * Placement.Right, or Placement.RightBottom), a positive value of x indicates rightward movement relative to
+     * the parent component, and a positive value of y indicates downward movement. If the display position of the
+     * menu is adjusted (different from the main direction of the initial placement value), the offset value is invalid.
+     *
+     * @default Position(x:0, y:0) - Percentage values are not supported.
      */
     @!APILevel[
         since: "22",
@@ -1876,7 +2041,8 @@ public class ContextMenuOptions {
 
     /**
      * Preferred position of the context menu. If the set position is insufficient for holding the component, it will be
-     * automatically adjusted.
+     *  automatically adjusted.
+     * @default Placement.BottomLeft.
      */
     @!APILevel[
         since: "22",
@@ -1885,7 +2051,8 @@ public class ContextMenuOptions {
     public var placement: Option<Placement>
 
     /**
-     * whether show arrow belong to the menu.
+     * Controls whether to display an arrow indicator on the menu.
+     * @default false
      */
     @!APILevel[
         since: "22",
@@ -1895,6 +2062,8 @@ public class ContextMenuOptions {
 
     /**
      * The horizontal offset to the left of menu or vertical offset to the top of menu.
+     * Offset of the menu arrow relative to the menu.
+     * @default 0.vp
      */
     @!APILevel[
         since: "22",
@@ -1903,8 +2072,8 @@ public class ContextMenuOptions {
     public var arrowOffset: ?Length
 
     /**
-    * The preview content of context menu.
-    */
+     * The preview content of selection menu.
+     */
     @!APILevel[
         since: "22",
         syscap: "SystemCapability.ArkUI.ArkUI.Full"
@@ -1913,6 +2082,8 @@ public class ContextMenuOptions {
 
     /**
      * The preview animator options.
+     *
+     * @default ContextMenuAnimationOptions(scale: [0.95, 1.1])
      */
     @!APILevel[
         since: "22",
@@ -1958,6 +2129,7 @@ public class ContextMenuOptions {
 
     /**
      * Background color of the menu.
+     * @default Color.Transparent
      */
     @!APILevel[
         since: "22",
@@ -1967,6 +2139,7 @@ public class ContextMenuOptions {
 
     /**
      * Background blur style of the menu.
+     * @default BlurStyle.BackgroundUltraThick.
      */
     @!APILevel[
         since: "22",
@@ -2067,6 +2240,7 @@ public class ContextMenuOptions {
 
 /**
  * Component content cover dismiss.
+ * Provides functionality to dismiss a content cover with a reason.
  */
 @!APILevel[
     since: "22",
@@ -2075,6 +2249,7 @@ public class ContextMenuOptions {
 public class DismissContentCoverAction {
     /**
      * Defines content cover dismiss reason.
+     * The reason why the content cover is being dismissed.
      */
     @!APILevel[
         since: "22",
@@ -2090,7 +2265,8 @@ public class DismissContentCoverAction {
     }
 
     /**
-     *  Defines content cover dismiss function.
+     * Defines content cover dismiss function.
+     * Programmatically dismisses the content cover.
      */
     @!APILevel[
         since: "22",
@@ -2105,6 +2281,7 @@ public class DismissContentCoverAction {
 
 /**
  * Defines the ContextMenu's preview animator options.
+ * Configuration options for context menu preview animations.
  */
 @!APILevel[
     since: "22",
@@ -2190,7 +2367,7 @@ public class ContextMenuAnimationOptions {
 }
 
 /**
- * Component sheet dismiss.
+ * Component sheet dismiss
  */
 @!APILevel[
     since: "22",
@@ -2198,7 +2375,7 @@ public class ContextMenuAnimationOptions {
 ]
 public class DismissSheetAction {
     /**
-     * Dismiss reason type.
+     * Defines content cover dismiss reason.
      */
     @!APILevel[
         since: "22",
@@ -2211,7 +2388,8 @@ public class DismissSheetAction {
     }
 
     /**
-     *  Defines sheet dismiss function.
+     * Defines sheet dismiss function.
+     * Programmatically dismisses the sheet.
      */
     @!APILevel[
         since: "22",

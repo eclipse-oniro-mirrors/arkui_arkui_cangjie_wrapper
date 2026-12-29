@@ -222,8 +222,7 @@ public class Tabs <: CommonMethodComponent<Tabs> & TabsAttribute {
     }
 
     /**
-     * Called when the width of the bar graph is set.
-     * Configures the width of the tab bar.
+     * Sets the width of the tab bar. Notice: barWidth only supports Number type on 7, supports Length type since 8
      *
      * @param { ?Length } value - Width of the tab bar. If the set value is less than 0
      * or greater than the width of the Tabs component, the default value is used.
@@ -250,8 +249,7 @@ public class Tabs <: CommonMethodComponent<Tabs> & TabsAttribute {
     }
 
     /**
-     * Called when the height of the bar graph is set.
-     * Configures the height of the tab bar.
+     * Sets the height of the tab bar. Notice: barHeight only supports Number type on 7, supports Length type since 8
      *
      * @param { ?Length } value - Height of the tab bar. If the set value is less than 0 or
      * greater than the height of the Tabs component, the default value is used.
@@ -288,7 +286,7 @@ public class Tabs <: CommonMethodComponent<Tabs> & TabsAttribute {
      * Sets whether to use vertical tabs.
      * Configures the orientation of the tabs.
      *
-     * @param { ?Bool } value - Whether to use vertical tabs. The default value is false.
+     * @param { ?Bool } value - Whether to use vertical tabs. Default value is false.
      * @returns { This }  Returns the TabContent instance.
      */
     @!APILevel[
@@ -306,7 +304,7 @@ public class Tabs <: CommonMethodComponent<Tabs> & TabsAttribute {
      * Sets whether the tabs are scrollable.
      * Controls whether the tab bar can be scrolled when there are many tabs.
      *
-     * @param { ?Bool } value - Whether the tabs are scrollable. The default value is true.
+     * @param { ?Bool } value - Whether the tabs are scrollable. Default value is true.
      * @returns { This }  Returns the TabContent instance.
      */
     @!APILevel[
@@ -344,7 +342,9 @@ public class Tabs <: CommonMethodComponent<Tabs> & TabsAttribute {
      * which is initiated by clicking a specific tab or by calling the changeIndex API of TabsController.
      * Configures the duration of the tab switching animation.
      *
-     * @param { ?Float32 } value - Animation duration in seconds.
+     * @param { ?Float32 } value - default value:
+     *     When this property is not set or set to null, the default value is 0.
+     *     When set to a value less than 0 or None, the default value is 300.
      * @returns { This }  Returns the TabContent instance.
      */
     @!APILevel[
@@ -359,15 +359,7 @@ public class Tabs <: CommonMethodComponent<Tabs> & TabsAttribute {
     }
 
     /**
-     * Triggered when a tab is switched.
-     *
-     * <p><strong>NOTE</strong>:
-     * <br>This event is triggered when any of the following conditions is met:
-     * 1. The swiping animation is completed, followed by tab switching.
-     * 2. The Controller API is called.
-     * 3. The attribute value is updated using a state variable.
-     * 4. A tab is clicked.
-     * </p>
+     * Triggered when a tab is switched. NOTE: This event is triggered when any of the following conditions is met: 1. The swiping animation is completed, followed by tab switching. 2. The Controller API is called. 3. The attribute value is updated using a state variable. 4. A tab is clicked
      *
      * @param { ?Callback<Int32, Unit> } event - Callback function triggered when tab changes.
      * The parameter is the index of the selected tab.
@@ -602,7 +594,6 @@ public class Tabs <: CommonMethodComponent<Tabs> & TabsAttribute {
 
 /**
  * Provides methods for switching tabs.
- * Controller for managing tab switching operations.
  */
 @!APILevel[
     since: "22",
@@ -692,11 +683,7 @@ public class TabContent <: CommonMethodComponent<TabContent> & TabContentAttribu
     }
 
     /**
-     * Sets the content displayed on the tab bar.
-     *
-     * <p><strong>NOTE</strong>:
-     * <br>If the content set exceeds the space provided by the tab bar, it will be clipped.
-     * </p>
+     * Sets the content displayed on the tab bar. NOTE: If the content set exceeds the space provided by the tab bar, it will be clipped
      *
      * @param { ?ResourceStr } content - Content displayed on the tab bar.
      * @returns { This } Returns the TabContent instance.

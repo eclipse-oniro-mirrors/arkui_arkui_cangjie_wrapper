@@ -41,7 +41,7 @@ struct NativeOffsetResult {
 }
 
 /**
- * Represents the scroll values resulting from a scroll operation.
+ * The actual offset by which the scrollable scrolls.
  */
 @!APILevel[
     since: "22",
@@ -49,7 +49,7 @@ struct NativeOffsetResult {
 ]
 public class ScrollResult {
     /**
-     * The offset remain of scroll.
+     * Actual offset by which the scrollable scrolls in vp.
      */
     @!APILevel[
         since: "22",
@@ -130,7 +130,7 @@ struct ScrollSnapOptionsParams {
 }
 
 /**
- * Represents the rect values resulting from a scroll operation.
+ * Describe the position, width, and height of a component.
  */
 @!APILevel[
     since: "22",
@@ -138,7 +138,7 @@ struct ScrollSnapOptionsParams {
 ]
 public class RectResult {
     /**
-     * Representing the x in the rect values.
+     * Horizontal coordinate.
      */
     @!APILevel[
         since: "22",
@@ -147,7 +147,7 @@ public class RectResult {
     public var x: ?Float64
 
     /**
-     * Representing the y in the rect values.
+     * Vertical coordinate.
      */
     @!APILevel[
         since: "22",
@@ -156,7 +156,7 @@ public class RectResult {
     public var y: ?Float64
 
     /**
-     * Representing the width in the rect values
+     * Rectangle width.
      */
     @!APILevel[
         since: "22",
@@ -165,7 +165,7 @@ public class RectResult {
     public var width: ?Float64
 
     /**
-     * Representing the height in the rect values
+     * Rectangle height.
      */
     @!APILevel[
         since: "22",
@@ -216,6 +216,9 @@ public class ScrollAnimationOptions {
     /**
      * Scrolling duration.
      *
+     * NOTE
+     * A value less than 0 evaluates to the default value.
+     *
      * @default 1000.0
      */
     @!APILevel[
@@ -238,11 +241,9 @@ public class ScrollAnimationOptions {
     /**
      * Whether to enable overscroll.
      *
-     * <p><strong>NOTE</strong>
-     * <br> Scrolling can exceed the boundary and initiate a bounce animation when this parameter is set to <em>true</em>,
+     * NOTE
+     * Scrolling can exceed the boundary and initiate a bounce animation when this parameter is set to true,
      * and the component's edgeEffect attribute is set to EdgeEffect.Spring.
-     * </p>
-     *
      * @default false
      */
     @!APILevel[
@@ -332,7 +333,7 @@ public enum ScrollAlign {
 }
 
 /**
- * Provides parameters for customizing scroll nested.
+ * Define nested scroll options
  */
 @!APILevel[
     since: "22",
@@ -340,8 +341,8 @@ public enum ScrollAlign {
 ]
 public class NestedScrollOptions {
     /**
-    * Representing the forward in the customizing scroll nested.
-    */
+     * Set NestedScrollMode when the scrollable component scrolls forward
+     */
     @!APILevel[
         since: "22",
         syscap: "SystemCapability.ArkUI.ArkUI.Full"
@@ -349,8 +350,8 @@ public class NestedScrollOptions {
     public var scrollForward: ?NestedScrollMode
 
     /**
-    * Representing the backward in the customizing scroll nested.
-    */
+     * Set NestedScrollMode when the scrollable component scrolls backward
+     */
     @!APILevel[
         since: "22",
         syscap: "SystemCapability.ArkUI.ArkUI.Full"
@@ -374,7 +375,7 @@ public class NestedScrollOptions {
 }
 
 /**
- * Provides a parameter for customizing fading edge.
+ * Defines the fadingEdge options.
  */
 @!APILevel[
     since: "22",
@@ -382,7 +383,7 @@ public class NestedScrollOptions {
 ]
 public class FadingEdgeOptions {
     /**
-     * Representing the length in the customizing fading edge.
+     * The length of FadingEdge.
      *
      * @default 32.vp
      */
@@ -409,7 +410,7 @@ public class FadingEdgeOptions {
 }
 
 /**
- * Enumerates content clip modes.
+ * Enum of scrollable containers' content clip mode.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -418,7 +419,7 @@ public class FadingEdgeOptions {
 ]
 public enum ContentClipMode {
     /**
-     * The only content mode of content clip modes.
+     * Clip to content rect inside margin & padding.
      */
     @!APILevel[
         since: "22",
@@ -427,7 +428,7 @@ public enum ContentClipMode {
     ContentOnly
 
     /**
-     * The boundary mode of content clip modes.
+     * Clip to scrollable's outer rect, including padding but inside margin.
      */
     | @!APILevel[
         since: "22",
@@ -436,7 +437,7 @@ public enum ContentClipMode {
     Boundary
 
     /**
-     * The safe area mode of content clip modes.
+     * Clip to the safeArea of scrollable container.
      */
     | @!APILevel[
         since: "22",
@@ -474,20 +475,19 @@ public type OnWillScrollCallBack = (Float64, ScrollState, ScrollSource) -> Scrol
 public type OnScrollCallBack = (scrollOffset: Float64, scrollState: ScrollState) -> Unit
 
 /**
- * Represents the callback triggered when the <em>Scroll</em> component scrolls.
+ * Represents the callback triggered when the Scroll component scrolls.
  *
- * <p><strong>NOTE</strong>
- * <br>If the <em>onScrollFrameBegin</em> event and <em>scrollBy</em> method are used to implement nested scrolling,
- * set the <em>edgeEffect</em> attribute of the scrollable child component to <em>None</em>. For example,
- * if a <em>List</em> is nested in the <em>Scroll</em> component, <em>edgeEffect</em> of the <em>List</em> must be set to <em>EdgeEffect.None</em>.
- * </p>
+ * NOTE
+ * If the onScrollFrameBegin event and scrollBy method are used to implement nested scrolling,
+ * Set the edgeEffect attribute of the scrollable child component to None. For example,
+ * if a List is nested in the Scroll component, edgeEffect of the List must be set to EdgeEffect.None.
  *
  * @param { Float64 } xOffset - Horizontal offset per frame during scrolling. A positive offset indicates scrolling to the left,
  * and a negative offset indicates scrolling to the right.
- * <br>Unit: vp
+ * Unit: vp
  * @param { Float64 } yOffset - Vertical offset per frame during scrolling.
  * A positive offset indicates scrolling upward, and a negative offset indicates scrolling downward.
- * <br>Unit: vp
+ * Unit: vp
  * @param { ScrollState } scrollState - Current scrolling state.
  */
 public type ScrollOnScrollCallback = (Float64, Float64, ScrollState) -> Unit
@@ -518,9 +518,9 @@ public type OnScrollEdgeCallback = (Edge) -> Unit
 public class ScrollEdgeOptions {
     /**
      * Fixed velocity for scrolling to the edge of the container.
-     * If the value specified is less than or equal to 0, the parameter will not take effect. Unit is vp/s.
+     * If the value specified is less than or equal to 0, the parameter will not take effect.
      *
-     * @default 0
+     * @default 0vp/s
      */
     @!APILevel[
         since: "22",
@@ -838,12 +838,12 @@ public class Scroll <: ScrollableCommonMethodComponent<Scroll> & ScrollAttribute
     /**
      * Triggered before scrolling.
      *
-     * <p><strong>NOTE</strong>
-     * <br>1. This event is triggered when scrolling is started by the <em>Scroll</em> component or other input settings,
+     * NOTE
+     * 1. This event is triggered when scrolling is started by the Scroll component or other input settings,
      * such as keyboard and mouse operations.
-     * <br>2. This event is triggered when the controller API is called.
-     * <br>3. This event supports the out-of-bounds bounce effect.
-     * </p>
+     * 2. This event is triggered when the controller API is called.
+     * 3. This event supports the out-of-bounds bounce effect.
+     *
      *
      * @param { ?(Float64, Float64, ScrollState, ScrollSource) -> OffsetResult } handler - Callback triggered before scrolling.
      * @returns { This }
@@ -898,12 +898,9 @@ public class Scroll <: ScrollableCommonMethodComponent<Scroll> & ScrollAttribute
     }
 
     /**
-     * Triggered when the Scroll component scrolls.
-     * 1. This event is triggered when scrolling is started by the Scroll component or other input settings,such as keyboard and mouse operations;
-     * 2. This event is triggered when the controller API is called;
-     * 3. This event supports the out-of-bounds bounce effect.
+     * Triggered when the Scroll component scrolls. NOTE 1. This event is triggered when scrolling is started by the Scroll component or other input settings, such as keyboard and mouse operations. 2. This event is triggered when the controller API is called. 3. This event supports the out-of-bounds bounce effect
      *
-     * @param { ?ScrollOnScrollCallback } callback - Callback triggered after scrolling.
+     * @param { ?ScrollOnScrollCallback } callback - Callback triggered when the Scroll component scrolls.
      * @returns { This }
      */
     @!APILevel[
@@ -1032,9 +1029,16 @@ class ScrollerHandler <: RemoteDataLite {
 
 /**
  * Defines a controller for scrollable container components.
+ *
+ * NOTE
  * 1. The binding of a Scroller instance to a scrollable container component occurs during the component creation phase.
  * 2. Scroller APIs can only be effectively called after the Scroller instance is bound to a scrollable container component.
  * Otherwise, depending on the API called, it may have no effect or throw an exception.
+ * 3. For example, with aboutToAppear, this callback is executed after a new instance of a custom component is
+ * created and before its build() method is called.
+ * Therefore, if a scrollable component is defined within the build method of a custom component,
+ * the internal scrollable component has not yet been created during the aboutToAppear callback
+ * of that custom component, and therefore the Scroller APIs cannot be called effectively.
  */
 
 @!APILevel[
@@ -1071,7 +1075,7 @@ public open class Scroller {
     }
 
     /**
-     * Sets slides to the specified position.
+     * Scrolls to the specified position.
      *
      * @param { Length } xOffset - Horizontal scrolling offset.
      * @param { Length } yOffset - Vertical scrolling offset.
@@ -1138,10 +1142,15 @@ public open class Scroller {
     }
 
     /**
-     * Called when the setting slides by offset.
+     * Scrolls by the specified amount.
+     * NOTE
+     * This API is available for the ArcList, Scroll, List, Grid, and WaterFlow components.
      *
-     * @param { Length } xOffset - X coordinate to scroll to.
-     * @param { Length } yOffset - Y coordinate to scroll to.
+     *
+     * @param { Length } xOffset - Amount to scroll by in the horizontal direction. The percentage format is not supported.
+     *     Value range: (-∞, +∞).
+     * @param { Length } yOffset - Amount to scroll by in the vertical direction. The percentage format is not supported.
+     *     Value range: (-∞, +∞).
      * @returns { Unit }
      */
     @!APILevel[
@@ -1158,9 +1167,9 @@ public open class Scroller {
     }
 
     /**
-     * Called when scrolling to the edge of the container.
+     * Scrolls to the edge of the container, regardless of the scroll axis direction
      *
-     * @param { Edge } value - The edge to scroll by.
+     * @param { Edge } value - Edge position to scroll to.
      * @returns { Unit }
      */
     @!APILevel[
@@ -1194,8 +1203,11 @@ public open class Scroller {
     /**
      * Performs inertial scrolling based on the initial velocity passed in.
      *
-     * @param { Float64 } velocity - If the value specified is 0, it is considered as invalid, and will not take effect.
+     * @param { Float64 } velocity -  Initial velocity of inertial scrolling. Unit: vp/s
+     * NOTE
+     * If the value specified is 0, it is considered as invalid, and the scrolling for this instance will not take effect.
      * A positive value indicates scrolling towards the top, while a negative value indicates scrolling towards the bottom.
+     * @returns { Unit }
      */
     @!APILevel[
         since: "22",
@@ -1208,11 +1220,11 @@ public open class Scroller {
     }
 
     /**
-     * Applied when page turning mode is set.
+     * Scrolls to the next or previous page.
      *
-     * @param { Bool } next - Whether scroll from page to page.
-     * @param { ?Bool } animation - Whether enable animation on page scroll. The default value is false.
-     * @returns { Unit }
+     * @param { Bool } next - Whether to turn to the next page.
+     *     The value true means to scroll to the next page, and false means to scroll to the previous page.
+     * @param { ?Bool } [animation] - Whether enable animation on page scroll. The default value is false.
      */
     @!APILevel[
         since: "22",
@@ -1241,12 +1253,16 @@ public open class Scroller {
 
     /**
      * Scrolls to a specified index, with support for setting an extra offset for the scroll.
+     * NOTE:
      * This API only works for the ArcList, Grid, List, and WaterFlow components.
      *
-     * @param { Int32 } index - Index to jump to.
-     * @param { ?Bool } smooth - If true, scroll to index item with animation. If false, scroll to index item without animation. The default value is false.
-     * @param { ?ScrollAlign } align - Sets the alignment mode of a specified index.
-     * @param { ?ScrollToIndexOptions } options - Sets the options of a specified index, such as extra offset.
+     * @param { Int32 } index - Index of the item to be scrolled to in the container.
+     *     NOTE:
+     *     If the value set is a negative value or greater than the maximum index of the items in the container,
+     *     the value is deemed abnormal, and no scrolling will be performed.
+     * @param { ?Bool } [smooth] - If true, scroll to index item with animation. If false, scroll to index item without animation. The default value is false.
+     * @param { ?ScrollAlign } [align] - Sets the alignment mode of a specified index.
+     * @param { ?ScrollToIndexOptions } [options] - Sets the options of a specified index, such as extra offset.
      * @returns { This }
      */
     @!APILevel[
@@ -1273,9 +1289,11 @@ public open class Scroller {
 
     /**
      * Checks whether the component has scrolled to the bottom.
+     *
+     * NOTE
      * This API is available for the ArcList, Scroll, List, Grid, and WaterFlow components.
      *
-     * @returns { Bool } - Returns whether the component scrolls to the end position.
+     * @returns { Bool } Returns whether the component scrolls to the end position.
      */
     @!APILevel[
         since: "22",
@@ -1290,12 +1308,11 @@ public open class Scroller {
     /**
      * Obtains the size and position of a child component relative to its container.
      *
-     * <p><strong>NOTE</strong>
-     * <br>- The value of <em>index</em> must be the index of a child component visible in the display area.
+     * NOTE
+     * - The value of index must be the index of a child component visible in the display area.
      * Otherwise, the value is considered invalid.
-     * <br>- The value of <em>index</em> must be the index of a child component visible in the display area. Otherwise,
+     * - The value of index must be the index of a child component visible in the display area. Otherwise,
      * the value is considered invalid.
-     * </p>
      *
      * @param { ?Int32 } index - Index of the target child component.
      * @returns { RectResult } Returns the size and position.
@@ -1313,9 +1330,8 @@ public open class Scroller {
     /**
      * Obtains the index of a child component based on coordinates.
      *
-     * <p><strong>NOTE</strong>
-     * <br>The returned index is <em>-1</em> for invalid coordinates.
-     * </p>
+     * NOTE
+     * The returned index is -1 for invalid coordinates.
      *
      * @param { Float64 } x - X-coordinate, in vp.
      * @param { Float64 } y - Y-coordinate, in vp.

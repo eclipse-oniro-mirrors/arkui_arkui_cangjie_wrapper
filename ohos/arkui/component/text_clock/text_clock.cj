@@ -59,9 +59,13 @@ class CJVectorNativeTextShadow {
 }
 
 /**
- * Defines the options for a DateTimeOptions object. Since API version 9, the DateTimeOptions attribute is changed
- * from mandatory to optional.
- * Provides configuration options for date and time formatting in TextClock component.
+ * Whether to display a leading zero for the hours and minutes.
+ *
+ * NOTE:
+ * Currently only the configuration of the hour and minute parameters is supported.
+ *
+ * In the 12-hour format, it defaults to numeric, which means no leading zero is used.
+ * minute: defaults to 2-digit, which means a leading zero is used.
  */
 @!APILevel[
     since: "22",
@@ -69,7 +73,7 @@ class CJVectorNativeTextShadow {
 ]
 public class DateTimeOptions {
     /**
-     * Valid locale ID, for example, "zh-Hans-CN". The default value is the current system locale.
+     * Define Preview locale
      */
     @!APILevel[
         since: "22",
@@ -78,7 +82,7 @@ public class DateTimeOptions {
     public var locale: ?String
 
     /**
-     * Date display format. The value can be: "long", "short", "medium", "full", or "auto".
+     * Indicates the TextMenuItemId to open calendar.
      */
     @!APILevel[
         since: "22",
@@ -87,7 +91,7 @@ public class DateTimeOptions {
     public var dateStyle: ?String
 
     /**
-     * Time display format. The value can be: "long", "short", "medium", "full", or "auto".
+     * The time of the TextClock.
      */
     @!APILevel[
         since: "22",
@@ -96,7 +100,7 @@ public class DateTimeOptions {
     public var timeStyle: ?String
 
     /**
-     * Hour cycle. The value can be: "h11", "h12", "h23", or "h24".
+     * Hour portion of the selected time
      */
     @!APILevel[
         since: "22",
@@ -105,8 +109,9 @@ public class DateTimeOptions {
     public var hourCycle: ?String
 
     /**
-     * Time zone in use. The value is a valid IANA time zone ID.
-     * Specifies the time zone for date and time display.
+     * Specifies the current time zone.
+     * The valid value is an integer ranging from - 14 to 12,
+     * Where a negative value indicates the eastern time zone, for example, -8.
      */
     @!APILevel[
         since: "22",
@@ -129,10 +134,8 @@ public class DateTimeOptions {
     public var numberingSystem: ?String
 
     /**
-     * Whether to use the 12-hour clock. The value true means to use the 12-hour clock, and the value false means the
-     * opposite. If both hour12 and hourCycle are set, hourCycle does not take effect. If hour12 and hourCycle are not
-     * set and the 24-hour clock is turned on.
-     * Controls whether to use 12-hour or 24-hour time format.
+     * Hour portion of the selected time.
+     *
      * @default false
      */
     @!APILevel[
@@ -142,7 +145,7 @@ public class DateTimeOptions {
     public var hour12: ?Bool
 
     /**
-     * Week display format. The value can be: "long", "short", "narrow", or "auto".
+     * Style of week width.
      */
     @!APILevel[
         since: "22",
@@ -160,7 +163,11 @@ public class DateTimeOptions {
     public var era: ?String
 
     /**
-     * Year display format. The value can be: "numeric" or "2-digit".
+     * Year of the selected date.
+     *
+     * NOTE:
+     * Value range: depends on start and end.
+     * If start and end are not set, the default range is [1970, 2100].
      */
     @!APILevel[
         since: "22",
@@ -169,7 +176,11 @@ public class DateTimeOptions {
     public var year: ?String
 
     /**
-     * Month display format. The value can be: "numeric", "2-digit", "long", "short", "narrow", or "auto".
+     * Month index of the selected date.
+     * The index is zero-based. 0 indicates January, and 11 indicates December.
+     *
+     * NOTE:
+     * Value range: depends on start and end. If start and end are not set, the default range is [0, 11].
      */
     @!APILevel[
         since: "22",
@@ -178,7 +189,10 @@ public class DateTimeOptions {
     public var month: ?String
 
     /**
-     * Day display format. The value can be: "numeric" or "2-digit".
+     * Day of the selected date.
+     *
+     * NOTE:
+     * Value range: depends on start and end. If start and end are not set, the default range is [1, 31].
      */
     @!APILevel[
         since: "22",
@@ -187,7 +201,7 @@ public class DateTimeOptions {
     public var day: ?String
 
     /**
-     * Hour display format. The value can be: "numeric" or "2-digit".
+     * Hour portion of the selected time.
      */
     @!APILevel[
         since: "22",
@@ -196,7 +210,7 @@ public class DateTimeOptions {
     public var hour: ?String
 
     /**
-     * Minute display format. The value can be: "numeric" or "2-digit".
+     * Minute portion of the selected time.
      */
     @!APILevel[
         since: "22",
@@ -205,7 +219,7 @@ public class DateTimeOptions {
     public var minute: ?String
 
     /**
-     * Second display format. The value can be: "numeric" or "2-digit".
+     * Second portion of the selected time.
      */
     @!APILevel[
         since: "22",
@@ -214,7 +228,9 @@ public class DateTimeOptions {
     public var second: ?String
 
     /**
-     * Localized representation of a time zone name. The value can be: "long", "short", or "auto".
+     * Specifies the current time zone.
+     * The valid value is an integer ranging from - 14 to 12,
+     * Where a negative value indicates the eastern time zone, for example, -8.
      */
     @!APILevel[
         since: "22",
@@ -223,7 +239,10 @@ public class DateTimeOptions {
     public var timeZoneName: ?String
 
     /**
-     * Time period display format. The value can be: "long", "short", "narrow", or "auto".
+     * Day of the selected date.
+     *
+     * NOTE:
+     * Value range: depends on start and end. If start and end are not set, the default range is [1, 31].
      */
     @!APILevel[
         since: "22",

@@ -207,7 +207,7 @@ public class Router {
     }
 
     /**
-     * Navigates to a specified page in the application.
+     * Navigates to a specified page in the application based on the page URL and parameters.
      *
      * @param { String } url
      * @param { String } [params]
@@ -226,9 +226,9 @@ public class Router {
     }
 
     /**
-     * Returns to the previous page or a specified page.
+     * Returns to the specified page
      *
-     * @param { String } [url]
+     * @param { String } url
      * @param { String } [params]
      */
     @!APILevel[

@@ -86,7 +86,7 @@ public class QRCode <: CommonMethodComponent<QRCode> & QRCodeAttribute {
     /**
      * Set the opacity of the QR code content color.
      *
-     * @param { ?Float64 } value - Indicates the opacity of the QR code content color. The value ranges from 0 to 1. The default value is 1.
+     * @param { ?Float64 } value - indicates the opacity of the QR code content color. The value is between 0 and 1, with a default value of 1.
      * @returns { This }
      */
     @!APILevel[

@@ -38,9 +38,7 @@ struct NativeGridColColumnOption {
 }
 
 /**
- * Defines the option in number unit of grid-container child component.
- * This class represents the responsive grid column options that define how many columns
- * a grid item should span on different screen sizes.
+ * Defines the options of grid-container child component.
  */
 @!APILevel[
     since: "22",
@@ -48,8 +46,7 @@ struct NativeGridColColumnOption {
 ]
 public class GridColOptions {
     /**
-     * Grid Col Column Option for extra small devices.
-     * Defines how many columns the grid item should span on extra small screens.
+     * Grid Col Column Option xs
      */
     @!APILevel[
         since: "22",
@@ -58,8 +55,7 @@ public class GridColOptions {
     public var xs: ?Int32
 
     /**
-     * Grid Col Column Option for small devices.
-     * Defines how many columns the grid item should span on small screens.
+     * Grid Col Column Option sm
      */
     @!APILevel[
         since: "22",
@@ -68,8 +64,7 @@ public class GridColOptions {
     public var sm: ?Int32
 
     /**
-     * Grid Col Column Option for medium devices.
-     * Defines how many columns the grid item should span on medium screens.
+     * Grid Col Column Option md
      */
     @!APILevel[
         since: "22",
@@ -78,8 +73,7 @@ public class GridColOptions {
     public var md: ?Int32
 
     /**
-     * Grid Col Column Option for large devices.
-     * Defines how many columns the grid item should span on large screens.
+     * Grid Col Column Option lg
      */
     @!APILevel[
         since: "22",
@@ -88,8 +82,7 @@ public class GridColOptions {
     public var lg: ?Int32
 
     /**
-     * Grid Col Column Option for extra large devices.
-     * Defines how many columns the grid item should span on extra large screens.
+     * Grid Col Column Option xl
      */
     @!APILevel[
         since: "22",
@@ -98,8 +91,7 @@ public class GridColOptions {
     public var xl: ?Int32
 
     /**
-     * Grid Col Column Option for double extra large devices.
-     * Defines how many columns the grid item should span on double extra large screens.
+     * Grid Col Column Option xxl
      */
     @!APILevel[
         since: "22",
@@ -253,11 +245,10 @@ public class GridCol <: CommonMethodComponent<GridCol> & GridColAttribute {
     }
 
     /**
-     * Sets the span of current grid-container item.
-     * Defines how many columns the grid item should span.
+     * Sets the span of current gird-container item
      *
      * @param { ?Int32 } value - The span value to set. This determines how many columns the grid item will occupy.
-     * @returns { This } - Returns the component itself for chaining.
+     * @returns { This } Returns the component itself for chaining.
      */
     @!APILevel[
         since: "22",
@@ -289,11 +280,10 @@ public class GridCol <: CommonMethodComponent<GridCol> & GridColAttribute {
     }
 
     /**
-     * Sets the offset of current grid-container item.
-     * Defines how many columns to offset the grid item from its normal position.
+     * Sets the offset of current gird-container item
      *
      * @param { ?Int32 } value - The offset value to set. This determines how many columns the grid item will be offset from its normal position.
-     * @returns { This } - Returns the component itself for chaining.
+     * @returns { This } Returns the component itself for chaining.
      */
     @!APILevel[
         since: "22",

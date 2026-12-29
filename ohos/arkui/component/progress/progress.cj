@@ -181,7 +181,7 @@ public class RingStyleOptions <: CommonProgressStyleOptions {
     public var shadow: ?Bool
 
     /**
-     * The status of progress, default is Progressing. Set to Loading status will trigger the loading animation.
+     * The status of progress, default is PROGRESSING. Set to LOADING status will trigger the loading animation.
      */
     @!APILevel[
         since: "22",
@@ -191,6 +191,8 @@ public class RingStyleOptions <: CommonProgressStyleOptions {
 
     /**
      * Enable smooth effect.
+     *
+     * @default true
      */
     @!APILevel[
         since: "22",

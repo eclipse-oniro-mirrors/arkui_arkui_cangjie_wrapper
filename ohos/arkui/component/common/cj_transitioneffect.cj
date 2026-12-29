@@ -58,8 +58,7 @@ public class TranslateOptions {
 
     /**
      * Translation distance along the x-axis.
-     * For the number type, the unit is vp, and the value range is (-∞, +∞).
-     * For the string type, the value follows the format of length string type.
+     * The unit is vp, and the value range is (-∞, +∞).
      */
     @!APILevel[
         since: "22",
@@ -69,8 +68,7 @@ public class TranslateOptions {
 
     /**
      * Translation distance along the y-axis.
-     * For the number type, the unit is vp, and the value range is (-∞, +∞).
-     * For the string type, the value follows the format of length string type.
+     * The unit is vp, and the value range is (-∞, +∞).
      */
     @!APILevel[
         since: "22",
@@ -108,8 +106,6 @@ public class TranslateOptions {
 
 /**
  * Defines the options of scale.
- *
- * Configuration options for scaling transformations.
  */
 @!APILevel[
     since: "22",
@@ -143,8 +139,8 @@ public class ScaleOptions {
 
     /**
      * Scale ratio along the z-axis. z > 1: The component is scaled up along the z-axis.
-     * <br>0 < z < 1: The component is scaled down along the z-axis.
-     * <br>z < 0: The component is scaled in the reverse direction of the z-axis.
+     * 0 < z < 1: The component is scaled down along the z-axis.
+     * z < 0: The component is scaled in the reverse direction of the z-axis.
      */
     @!APILevel[
         since: "22",
@@ -215,7 +211,7 @@ struct CScaleOptions {
 }
 
 /**
- * Configuration options for rotation transformations.
+ * The param of rotate.
  */
 @!APILevel[
     since: "22",
@@ -224,7 +220,8 @@ struct CScaleOptions {
 public class RotateOptions {
 
     /**
-     * Rotation angle in degrees.
+     * Indicates minimum rotate angle.
+     * The default value is 1deg.
      */
     @!APILevel[
         since: "22",
@@ -233,8 +230,7 @@ public class RotateOptions {
     public var angle: ?Float32
 
     /**
-     * X coordinate of the rotation axis vector.
-     * Defines the x-component of the rotation axis.
+     * Coordinate x of the Position.
      */
     @!APILevel[
         since: "22",
@@ -243,8 +239,7 @@ public class RotateOptions {
     public var x: ?Float32
 
     /**
-     * Y coordinate of the rotation axis vector.
-     * Defines the y-component of the rotation axis.
+     * Coordinate y of the Position.
      */
     @!APILevel[
         since: "22",
@@ -254,7 +249,6 @@ public class RotateOptions {
 
     /**
      * Z coordinate of the rotation axis vector.
-     * Defines the z-component of the rotation axis.
      */
     @!APILevel[
         since: "22",
@@ -264,7 +258,6 @@ public class RotateOptions {
 
     /**
      * X coordinate of the transformation center point (anchor). Unit is vp.
-     * Defines the x-coordinate of the rotation center point.
      */
     @!APILevel[
         since: "22",
@@ -274,7 +267,6 @@ public class RotateOptions {
 
     /**
      * Y coordinate of the transformation center point (anchor). Unit is vp.
-     * Defines the y-coordinate of the rotation center point.
      */
     @!APILevel[
         since: "22",
@@ -363,7 +355,7 @@ struct CRotateOptions {
 }
 
 /**
- * This enum specifies the edges of a component for transition effects.
+ * Defines the Edge object.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -443,7 +435,7 @@ public class TransitionEffect <: RemoteDataLite {
      * The component fades in or out based on the alpha value.
      *
      * @param { Float64 } alpha - opacity alpha value, value range [0, 1].
-     * @returns { TransitionEffect } - A new TransitionEffect instance with opacity effect.
+     * @returns { TransitionEffect } A new TransitionEffect instance with opacity effect.
      */
     @!APILevel[
         since: "22",
@@ -456,13 +448,14 @@ public class TransitionEffect <: RemoteDataLite {
     }
 
     /**
-     * Sets the translation effect for page transitions.
-     * The component moves from one position to another during the transition.
+     * Translation of the component during transition, which is the value of the start point
+     * of insertion and the end point of deletion.
      *
-     * @param { TranslateOptions } options - Translation effect for page transitions
-     * <br> specifying the start value for entrance and the end value for exit.
-     * @default x: 0, y: 0, z:0.
-     * @returns { TransitionEffect } - A new TransitionEffect instance with translation effect.
+     * @param { TranslateOptions } options - translate options.
+     *      x: distance to translate along the x-axis. Unit is vp.
+     *      y: distance to translate along the y-axis. Unit is vp.
+     *      z: distance to translate along the z-axis. Unit is vp.
+     * @returns { TransitionEffect } A new TransitionEffect instance with translation effect.
      */
     @!APILevel[
         since: "22",
@@ -475,13 +468,13 @@ public class TransitionEffect <: RemoteDataLite {
     }
 
     /**
-     * Creates a scale transition effect.
-     * The component scales up or down during the transition.
+     * Scaling of the component during transition, which is the value of the start point of insertion and
+     * the end point of deletion.
      *
      * @param { ?ScaleOptions } options - scale options. Scale ratio along the x-, y-, and z-axis.
-     * <br>**centerX** and **centerY** are used to set the scale center point.
-     * <br>default value is x: 1, y: 1, z: 1, centerX: 50.percent, centerY: 50.percent.
-     * @returns { TransitionEffect } - A new TransitionEffect instance with scale effect.
+     * **centerX** and **centerY** are used to set the scale center point.
+     * default value is x: 1, y: 1, z: 1, centerX: 50.percent, centerY: 50.percent.
+     * @returns { TransitionEffect } A new TransitionEffect instance with scale effect.
      */
     @!APILevel[
         since: "22",
@@ -494,22 +487,20 @@ public class TransitionEffect <: RemoteDataLite {
     }
 
     /**
-     * Creates a rotation transition effect.
-     * The component rotates during the transition.
+     * Rotation of the component during transition, which is the value of the start
+     * point of insertion and the end point of deletion.
+     * - **x**: X-component of the rotation vector.
+     * - **y**: Y-component of the rotation vector.
+     * - **z**: Z-component of the rotation vector.
+     * - **centerX** and **centerY**: rotation center point. The default values
+     * are both **"50%"**, indicating the center point of the page.
+     * - If the center point is (0, 0), it refers to the upper left corner of the component.
+     * - **centerZ**: z-axis anchor point, that is, the z-component of the 3D rotation
+     * center point. The default value is **0**.
+     * - **perspective**: viewing distance. It is not supported for use in transition animations.
      *
-     * @param { ?RotateOptions } options - rotate options.
-     * Set the rotation effect for component transitions when inserting and deleting.
-     * The value represents the starting rotation point for the inserting animation and the ending rotation point for the deleting animation.
-     * -x: Horizontal component of the rotational vector.
-     * -y: Vertical component of the rotational vector.
-     * -z: Vertical component of the rotational vector.
-     * -centerX, centerY specify the rotation center point, with default values of 50.percent,
-     * meaning that the default rotation center point is the center point of the component.
-     * -The center point of (0, 0) represents the upper-left corner of the component.
-     * -centerZ refers to the Z-axis anchor point. The default value of centerZ is 0.
-     * -perspective indicates the visual distance. The perspective property does not support transition animation.
-     * <br>default value is x: 0.0, y: 0.0, z: 0.0, centerX: 50.percent, centerY: 50.percent, centerY: 0.0, perspective:0.0.
-     * @returns { TransitionEffect } - A new TransitionEffect instance with rotation effect.
+     * @param { ?RotateOptions } options - Rotate options.
+     * @returns { TransitionEffect } A new TransitionEffect instance with rotation effect.
      */
     @!APILevel[
         since: "22",
@@ -523,11 +514,12 @@ public class TransitionEffect <: RemoteDataLite {
     }
 
     /**
-     * Creates a move transition effect.
-     * The component moves in from or out to the specified edge.
+     * Slide-in and slide-out of the component from the screen edge during transition.
+     * It is essentially a translation effect, which is the value of the start point of insertion
+     * and the end point of deletion.
      *
-     * @param { TransitionEdge } edge - The edge that component will move to
-     * @returns { TransitionEffect } - A new TransitionEffect instance with move effect.
+     * @param { TransitionEdge } edge - the edge that component will move to
+     * @returns { TransitionEffect } A new TransitionEffect instance with move effect.
      */
     @!APILevel[
         since: "22",
@@ -545,7 +537,7 @@ public class TransitionEffect <: RemoteDataLite {
      *
      * @param { TransitionEffect } appear - the transition which will be attached when the component is appear.
      * @param { TransitionEffect } disappear - the transition which will be attached when the component is disappear.
-     * @returns { TransitionEffect } - A new TransitionEffect instance with asymmetric effect.
+     * @returns { TransitionEffect } A new TransitionEffect instance with asymmetric effect.
      */
     @!APILevel[
         since: "22",
@@ -580,7 +572,7 @@ public class TransitionEffect <: RemoteDataLite {
      * Configures the animation parameters for the transition effect.
      *
      * @param { ?AnimateParam } value - animation parameters.
-     * @returns { TransitionEffect } - The current TransitionEffect instance with updated animation parameters.
+     * @returns { TransitionEffect } The current TransitionEffect instance with updated animation parameters.
      */
     @!APILevel[
         since: "22",
@@ -608,8 +600,8 @@ public class TransitionEffect <: RemoteDataLite {
     }
 
     /**
-     * Specifies a transition effect with transparency of 0, which is equivalent to TransitionEffect.opacity(0).
-     * The component becomes completely transparent during the transition.
+     * Applies a transition effect with the opacity changing from 0 to 1 when the component appears
+     * And from 1 to 0 when the component disappears. This is equivalent to **TransitionEffect.opacity(0)**
      */
     @!APILevel[
         since: "22",
@@ -618,8 +610,9 @@ public class TransitionEffect <: RemoteDataLite {
     public static let OPACITY: TransitionEffect = TransitionEffect.opacity(0.0)
 
     /**
-     * Defines a slide transition effect.
-     * The component slides in from the start edge and slides out to the end edge.
+     * Applies a transition effect of sliding in from the start edge when the component appears and sliding out from the end edge when the component disappears.
+     * This means sliding in from the left edge and sliding out from the right edge for left-to-right scripts, and sliding in from the right edge and sliding out from the left edge for right-to-left scripts.
+     * This is equivalent to TransitionEffect.asymmetric(TransitionEffect.move(TransitionEdge.START), TransitionEffect.move(TransitionEdge.END))
      */
     @!APILevel[
         since: "22",
@@ -630,10 +623,12 @@ public class TransitionEffect <: RemoteDataLite {
             TransitionEffect.move(TransitionEdge.End))
 
     /**
-     * Specify a transition effect where the element enters by shrinking first and then expanding as it slides in from the right,
-     * and exits by shrinking first and then expanding as it slides out to the left, with a minimum scale ratio of 0.8.
-     * It comes with default animation parameters, which can also be overridden.
-     * The default animation duration is set to 600ms, and the specified animation curve is cubicBezierCurve(0.24, 0.0, 0.50, 1.0).
+     * Applies a transition effect of sliding in from the right with first scaling down and then scaling up
+     * when the component appears and sliding out from the right
+     * with first scaling down and then scaling up when the component disappears.
+     * This transition effect comes with its own animation parameters, which can also be overridden.
+     * The default animation duration is 600 milliseconds,
+     * with a specified animation curve of cubicBezierCurve(0.24, 0.0, 0.50, 1.0) and a minimum scale factor of 0.8.
      */
     @!APILevel[
         since: "22",

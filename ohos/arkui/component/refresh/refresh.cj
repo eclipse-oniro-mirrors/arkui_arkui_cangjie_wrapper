@@ -99,7 +99,7 @@ public class RefreshOptions {
 }
 
 /**
- * Defines the refresh attribute functions.
+ * Defines Refresh Component.
  */
 @!APILevel[
     since: "22",

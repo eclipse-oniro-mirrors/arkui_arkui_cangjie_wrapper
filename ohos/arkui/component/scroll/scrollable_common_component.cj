@@ -273,10 +273,10 @@ public abstract class ScrollableCommonMethodComponent<T> <: CommonMethodComponen
     }
 
     /**
-     * The options of fading Edge.
+     * Called when setting whether to enable fading Edge effect.
      *
-     * @param { Option<Bool> } enabled - Whether enable fading edge.
-     * @returns { T } - Returns the component itself.
+     * @param { Option<Bool> } enabled - Whether to turn on the edge fade effect
+     * @returns { T } the instantiated type of the scrollable base.
      */
     @!APILevel[
         since: "22",
@@ -331,10 +331,10 @@ public abstract class ScrollableCommonMethodComponent<T> <: CommonMethodComponen
     }
 
     /**
-     * The clip mode of content.
+     * Sets the content clipping area for this scrollable component.
      *
-     * @param { ?ContentClipMode } clip - The clip mode.
-     * @returns { T } - Returns the component itself.
+     * @param { ?ContentClipMode } clip - A value from enum ContentClipMode or a customized clip rect.
+     * @returns { T } the instantiated type of the scrollable base.
      */
     @!APILevel[
         since: "22",
@@ -380,15 +380,15 @@ public abstract class ScrollableCommonMethodComponent<T> <: CommonMethodComponen
     /**
      * Triggered before scrolling.
      *
-     * <p><strong>NOTE</strong>
-     * <br>1. This event is triggered when scrolling is started by the <em>Scroll</em> component or other input settings,
+     * NOTE
+     * 1. This event is triggered when scrolling is started by the Scroll component or other input settings,
      * such as keyboard and mouse operations.
-     * <br>2. This event is triggered when the controller API is called.
-     * <br>3. This event supports the out-of-bounds bounce effect.
-     * </p>
+     * 2. This event is triggered when the controller API is called.
+     * 3. This event supports the out-of-bounds bounce effect.
+     *
      *
      * @param { Option<(Float64, ScrollState, ScrollSource) -> ScrollResult> } handler - Callback triggered before scrolling.
-     * @returns { T } - Returns the component itself.
+     * @returns { T } the instantiated type of the scrollable base.
      */
     @!APILevel[
         since: "22",

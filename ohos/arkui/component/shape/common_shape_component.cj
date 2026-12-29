@@ -61,10 +61,12 @@ public abstract class CommonShapeMethodComponent<T> <: CommonMethodComponent<T> 
 
     /**
      * Sets the opacity of the fill area.
+     * The value range is [0.0, 1.0].
+     * A value less than 0.0 evaluates to the value 0.0. A value greater than 1.0 evaluates to the value 1.0.
+     * Any other value evaluates to the value 1.0.
      *
-     * @param { ?Float64 } value - The shape fill opacity. Value range is [0.0, 1.0].
-     * @returns { T } - Returns the component instance itself for method chaining.
-     * @throws { BusinessException } 100001 - Internal error.
+     * @param { ?Float64 } value - Opacity of the fill area. Default value: 1.
+     * @returns { T } Returns the component instance itself for method chaining.
      */
     @!APILevel[
         since: "22",

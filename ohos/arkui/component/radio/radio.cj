@@ -114,7 +114,7 @@ public enum RadioIndicatorType {
 }
 
 /**
- * Provides methods for radio method component.
+ * Defines Radio Component.
  */
 @!APILevel[
     since: "22",

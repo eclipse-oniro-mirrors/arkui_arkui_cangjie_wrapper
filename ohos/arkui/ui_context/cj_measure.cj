@@ -253,7 +253,11 @@ protected func measureTextSizeInner(options: MeasureOptions): SizeOptions {
 }
 
 /**
- * Defines the Measure class.
+ * class MeasureUtils
+ *
+ * NOTE:
+ * You must first use getMeasureUtils() in UIContext to obtain a MeasureUtils instance,
+ * and then call the APIs using the obtained instance.
  */
  @!APILevel[
     since: "22",
@@ -265,7 +269,7 @@ public class MeasureUtils {
         this.instanceId = instanceId
     }
     /**
-     * Displays the textWidth.
+     * Obtains the width of the specified text in a single line layout.
      *
      * @param { MeasureOptions } options - Options.
      * @returns { Float64 }
@@ -278,7 +282,7 @@ public class MeasureUtils {
         measureTextInner(options)
     }
     /**
-     * Displays the text width and height.
+     * Obtains the width and height of the specified text in a single line layout.
      *
      * @param { MeasureOptions } options - Options of measure area occupied by text.
      * @returns { SizeOptions } width and height for text to display.

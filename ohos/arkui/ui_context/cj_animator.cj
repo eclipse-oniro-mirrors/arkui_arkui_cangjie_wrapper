@@ -94,12 +94,18 @@ public enum AnimatorFill {
     workerthread: true
     ]
     Forwards
+    /**
+     * Applies the start attribute value for the period specified by animation-delay before the animation is displayed.
+     */
     | @!APILevel[
         since: "22",
         syscap: "SystemCapability.ArkUI.ArkUI.Full",
     workerthread: true
     ]
     Backwards
+    /**
+     * Both forward and backward fill modes are applied.
+     */
     | @!APILevel[
         since: "22",
         syscap: "SystemCapability.ArkUI.ArkUI.Full"
@@ -359,9 +365,6 @@ public class AnimatorResult <: RemoteDataLite {
 
     /**
      * Trigger when vsync callback.
-     *
-     * @throws { BusinessException } 100001 - Internal error. Possible causes:
-     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -385,9 +388,6 @@ public class AnimatorResult <: RemoteDataLite {
 
     /**
      * The animation is finished.
-     *
-     * @throws { BusinessException } 100001 - Internal error. Possible causes:
-     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -411,9 +411,6 @@ public class AnimatorResult <: RemoteDataLite {
 
     /**
      * The animation is canceled.
-     *
-     * @throws { BusinessException } 100001 - Internal error. Possible causes:
-     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -437,9 +434,6 @@ public class AnimatorResult <: RemoteDataLite {
 
     /**
      * The animation is repeated.
-     *
-     * @throws { BusinessException } 100001 - Internal error. Possible causes:
-     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -495,8 +489,6 @@ public class AnimatorResult <: RemoteDataLite {
 
     /**
      * Start the animation.
-     * @throws { BusinessException } 100001 - Internal error. Possible causes:
-     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -513,8 +505,6 @@ public class AnimatorResult <: RemoteDataLite {
 
     /**
      * Ends the animation.
-     * @throws { BusinessException } 100001 - Internal error. Possible causes:
-     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -531,8 +521,6 @@ public class AnimatorResult <: RemoteDataLite {
 
     /**
      * Pauses the animation.
-     * @throws { BusinessException } 100001 - Internal error. Possible causes:
-     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -549,8 +537,6 @@ public class AnimatorResult <: RemoteDataLite {
 
     /**
      * Cancels the animation.
-     * @throws { BusinessException } 100001 - Internal error. Possible causes:
-     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -568,8 +554,6 @@ public class AnimatorResult <: RemoteDataLite {
     /**
      * Plays the animation in reverse direction.
      * Invalid when using interpolating-spring curve.
-     * @throws { BusinessException } 100001 - Internal error. Possible causes:
-     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",
@@ -607,8 +591,6 @@ public class AnimatorResult <: RemoteDataLite {
      * Sets the FrameRateRange of the DynamicSyncScene.
      *
      * @param { ExpectedFrameRateRange } rateRange - The expected frame rate range.
-     * @throws { BusinessException } 100001 - Internal error. Possible causes:
-     * <br> The specified page is not found or the object property list is not obtained.
      */
     @!APILevel[
         since: "22",

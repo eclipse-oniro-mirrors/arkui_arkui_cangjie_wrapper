@@ -278,7 +278,7 @@ public type ShowDialogCallBack = AsyncCallback<Int32>
 public type ShowActionMenuCallBack = AsyncCallback<Int32>
 
 /**
- * Provides a ButtonInfo component..
+ * Provides a ButtonInfo component.
  */
 @!APILevel[
     since: "22",
@@ -558,7 +558,7 @@ public enum HoverModeAreaType {
 }
 
 /**
- * Provides a KeyboardAvoidMode component.
+ * Enum of KeyBoardAvoidMethodType.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -576,7 +576,7 @@ public enum KeyboardAvoidMode {
     Default
 
     /**
-     * None KeyboardAvoidMode.
+     * None Type, the layout is not adjusted to avoid the keyboard.
      */
     | @!APILevel[
         since: "22",
@@ -711,7 +711,7 @@ public open class BaseDialogOptions {
     public var onWillDisappear: () -> Unit
 
     /**
-     * Defines the customDialog's keyboard avoid mode
+     * Obtains the avoidance mode of the virtual keyboard.
      */
     @!APILevel[
         since: "22",
@@ -1674,8 +1674,7 @@ public open class BaseDialogConfig {
     }
 
     /**
-     * Defines the customDialog's keyboard avoid mode
-     *
+     * Obtains the avoidance mode of the virtual keyboard.
      */
     @!APILevel[
         since: "26.0.0",
@@ -1725,8 +1724,7 @@ public open class BaseDialogConfig {
     }
 
     /**
-     * Determine the display level of the dialog.
-     *
+     * Defines the dialog's display layer mode.
      */
     @!APILevel[
         since: "26.0.0",
@@ -2681,8 +2679,6 @@ public class PromptAction {
   /**
    * Open the custom dialog.
    *
-   * isModal = true and showInSubWindow = true cannot be used at the same time.
-   *
    * @param { CustomDialogOptions } options - Options.
    * @param { (Int32) -> Unit } callBack
    */
@@ -2737,8 +2733,6 @@ public class PromptAction {
      * Shows a toast in the given settings.
      *
      * @param { ShowToastOptions } option - Toast options.
-     * @throws { BusinessException } 100001 - Internal error. Possible causes:
-     * <br> Failed to allocate memory.
      */
     @!APILevel[
         since: "22",
@@ -2758,8 +2752,6 @@ public class PromptAction {
      *
      * @param { ShowDialogOptions } option - Dialog box options.
      * @param { ShowDialogCallBack } [callback] - Callback used to return the dialog box response result.
-     * @throws { BusinessException } 100001 - Internal error. Possible causes:
-     * <br> Failed to allocate memory.
      */
     @!APILevel[
         since: "22",
@@ -2819,8 +2811,7 @@ public class PromptAction {
      * @param { ActionMenuOptions } option - Action menu options.
      * @param { ShowActionMenuCallBack } [callback] - Callback used to return the action menu
      * response result.
-     * @throws { BusinessException } 100001 - Internal error. Possible causes:
-     * <br> Failed to allocate memory.
+     * @throws { BusinessException } - 100001 - Internal error.
      */
     @!APILevel[
         since: "22",

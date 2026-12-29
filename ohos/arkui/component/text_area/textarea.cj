@@ -69,7 +69,7 @@ public class TextAreaController <: RemoteDataLite {
     }
 
     /**
-     * Set caret position.
+     * Called when the position of the insertion cursor is set.
      *
      * @param { ?Int32 } value  - Length from the start of the string to the position where the caret is located.
      */
@@ -85,8 +85,7 @@ public class TextAreaController <: RemoteDataLite {
 }
 
 /**
- * Defines the options of TextArea.
- * TextArea is a multi-line text input component that allows users to input and edit text.
+ * Defines TextArea Component.
  */
 @!APILevel[
     since: "22",
@@ -128,10 +127,10 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     }
 
     /**
-     * Set caret color.
+     * Called when the insertion cursor color is set. NOTE: this API can be used to set the text handle color, which is the same as the caret color
      *
-     * @param { ?ResourceColor } value - The caret color resource.
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @param { ?ResourceColor } value - Default value is 0X007DFF.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -143,14 +142,13 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     }
 
     /**
-     * Set placeholder font.
-     * The 'HarmonyOS Sans' font and registered custom fonts are supported.
+     * Called when the font property of the placeholder is set. The 'HarmonyOS Sans' font and registered custom fonts are supported
      *
      * @param { ?Length } size - Font size of the placeholder text.
-     * @param { ?FontWeight } weight - Font weight of the placeholder text.
-     * @param { ?String } family - Font family of the placeholder text.
-     * @param { ?FontStyle } style - Font style of the placeholder text.
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @param { ?FontWeight } [weight] - Font weight of the placeholder text.
+     * @param { ?String } [family] - Font family of the placeholder text.
+     * @param { ?FontStyle } [style] - Font style of the placeholder text.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -163,17 +161,16 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     }
 
     /**
-     * Set text align.
-     * <br>To set vertical alignment for the text, use the align attribute.
-     * <br>The align attribute alone does not control the horizontal position of the text.
-     * <br>In other words, Alignment.TopStart, Alignment.Top, and Alignment.TopEnd produce the same effect,
-     * top-aligning the text; Alignment.Start, Alignment.Center, and Alignment.End produce the same effect,
-     * centered-aligning the text vertically; Alignment.BottomStart, Alignment.Bottom,
-     * and Alignment.BottomEnd produce the same effect, bottom-aligning the text.
+     * Called when the alignment of the contents of a multiline text box is set.
+     * NOTE: To set vertical alignment for the text, use the align attribute.
+     * The align attribute alone does not control the horizontal position of the text.
+     * In other words, Alignment.TopStart, Alignment.Top, and Alignment.TopEnd produce the same effect, top-aligning the text;
+     * Alignment.Start, Alignment.Center, and Alignment.End produce the same effect, centered-aligning the text vertically;
+     * Alignment.BottomStart, Alignment.Bottom, and Alignment.BottomEnd produce the same effect, bottom-aligning the text.
+     * When textAlign is set to TextAlign.JUSTIFY, the text in the last line is horizontally aligned with the start edge.
      *
-     * @param { ?TextAlign } value - Horizontal alignment of the text.
-     * @default TextAlign.Start
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @param { ?TextAlign } value - Default value is TextAlign.Start.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -185,11 +182,12 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     }
 
     /**
-     * Set font size.
+     * Sets the font size
      *
-     * @param { ?Length } value - Font size of the text.
-     * @default 16.fp
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @param { ?Length } value - Font size.The default font size is 16 fp.
+     *     If fontSize is of the number type, the unit fp is used.
+     *     The value cannot be a percentage.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -201,11 +199,10 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     }
 
     /**
-     * Set font color.
+     * Sets the font color
      *
-     * @param { ?ResourceColor } value - Color of the text.
-     * @default 0xe6182431
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @param { ?ResourceColor } value - Color of the text. The default value is 0xe6182431.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -217,11 +214,10 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     }
 
     /**
-     * Set font weight.
+     * Called when the font weight is set
      *
      * @param { ?FontWeight } value - Weight of the font.
-     * @default FontWeight.Normal
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -233,11 +229,10 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     }
 
     /**
-     * Set font style.
+     * Sets the font style
      *
-     * @param { ?FontStyle } value - Style of the font.
-     * @default FontStyle.Normal
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @param { ?FontStyle } value - Font style.Default value: FontStyle.Normal
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -249,14 +244,10 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     }
 
     /**
-     * Set font family.
-     * <br>Default font: 'HarmonyOS Sans'
-     * <br>The 'HarmonyOS Sans' font and registered custom fonts are supported for applications.
-     * <br>Only the 'HarmonyOS Sans' font is supported for widgets.
+     * Called when the font list of text is set. NOTE: The 'HarmonyOS Sans' font and registered custom fonts are supported for applications. Only the 'HarmonyOS Sans' font is supported for widgets
      *
-     * @param { ?ResourceStr } value - Font family name.
-     * @default 'HarmonyOS Sans'
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @param { ?ResourceStr } value - Default value is 'HarmonyOS Sans'.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -268,11 +259,10 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     }
 
     /**
-     * Set enter key type.
+     * Set enter key type of soft keyboard
      *
-     * @param { ?EnterKeyType } value - Type of the enter key.
-     * @default EnterKeyType.NewLine
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @param { ?EnterKeyType } value - the enter key type of soft keyboard
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -284,11 +274,16 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     }
 
     /**
-     * Set input filter.
+     * Called when the inputFilter of text is set.
+     *
+     * NOTE:
+     * Only inputs that comply with the regular expression can be displayed.
+     * Other inputs are filtered out.
+     * The specified regular expression can match single characters, but not strings.
      *
      * @param { ?ResourceStr } value - Regular expression pattern for input filtering.
-     * @param { ?(String) -> Unit } error - Callback function executed when input doesn't match the pattern.
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @param { ?(String) -> Unit } [error] - Callback function executed when input doesn't match the pattern.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -306,12 +301,12 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
 
     /**
      * Define the max length content of the text area.
-     * <br>By default, there is no maximum number of characters.
-     * <br>When the maximum number of characters is reached,
+     * NOTE: By default, there is no maximum number of characters.
+     * When the maximum number of characters is reached,
      * no more characters can be entered, and the border turns red.
      *
      * @param { ?UInt32 } value - Maximum number of characters allowed.
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -323,10 +318,10 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     }
 
     /**
-     * Set placeholder color.
+     * Called when the color of the placeholder is set
      *
-     * @param { ?ResourceColor } value - Color of the placeholder text.
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @param { ?ResourceColor } value - Default value follows the theme.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -340,8 +335,8 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     /**
      * Called when submitted.
      *
-     * @param { ?(EnterKeyType) -> Unit } callback - Callback function executed when the enter key is pressed.
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @param { ?(EnterKeyType) -> Unit } callback - If it is EnterKeyType.NewLine and the text box is in inline input style, onSubmit is not triggered.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -354,10 +349,13 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     }
 
     /**
-     * Called when the input of the input box changes.
+     * Called when the input changes.
+     * NOTE: In this callback, if cursor operations are performed,
+     * you need to adjust the cursor logic based on the previewText parameter
+     * to make sure it works seamlessly under the preview display scenario.
      *
      * @param { ?(String) -> Unit }  callback - Callback function executed when the text content changes.
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -373,7 +371,7 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
      * Called when using the Clipboard menu.
      *
      * @param { ?(String) -> Unit } callback - Callback function executed when copy operation is performed.
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -389,7 +387,7 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
      * Called when using the Clipboard menu.
      *
      * @param { ?(String) -> Unit } callback - Callback function executed when cut operation is performed.
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -404,8 +402,8 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
     /**
      * Called when using the Clipboard menu.
      *
-     * @param { ?(String) -> Unit } callback - Executed when a paste operation is performed.
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @param { ?(String) -> Unit } callback - Executed when a paste operation is performed. { string } value - The text content to be pasted. { PasteEvent } event - The user-defined paste event
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
@@ -421,8 +419,8 @@ public class TextArea <: CommonMethodComponent<TextArea> & TextAreaAttribute {
      * Called when judging whether the text editing change finished.
      * The text box is in the editing state when it has the caret placed in it, and is in the non-editing state otherwise.
      *
-     * @param { ?(Bool) -> Unit} callback - Triggered when the text area status changes.
-     * @returns { This } - Returns the component instance itself for method chaining.
+     * @param { ?(Bool) -> Unit} callback - Triggered when the text area status changes. If the value of isEditing is true, text area is in progress.
+     * @returns { This } returns the instance of the TextArea.
      */
     @!APILevel[
         since: "22",
