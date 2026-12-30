@@ -53,9 +53,9 @@ public class CanvasPattern <: RemoteDataLite {
 
     /**
      * The 2D transformation effect is added. The current transformation matrix is not overwritten and
-     *    the transformations are superimposed for multiple times.
+     * the transformations are superimposed for multiple times.
      *
-     * @param { ?Matrix2D } transform - 2D transformation matrix.
+     * @param { ?Matrix2D } transform - 2D transformation matrix. For details, see Matrix2D.
      */
     @!APILevel[
         since: "22",

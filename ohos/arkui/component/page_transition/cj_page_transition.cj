@@ -331,12 +331,13 @@ public class PageTransitionEnter <: CommonTransition {
         }
     }
     /**
-    * Called frame by frame to customize pageTransition animation when the page enters.
-    * The incoming parameter is the normalized progress of the current incoming animation.
-    *
-    * @param { ?PageTransitionCallback } event - The callback on transition enter.
-    * @returns { This }
-    */
+     * Called frame by frame to customize pageTransition animation when the page enters.
+     * The incoming parameter is the normalized progress of the current incoming animation.
+     *
+     * @param { ?PageTransitionCallback } event - animation callback frame by frame
+     * @returns { This }
+     * @throws { BusinessException } 190002 - The callback function is invalid.
+     */
     @!APILevel[
         since: "22",
         syscap: "SystemCapability.ArkUI.ArkUI.Full"

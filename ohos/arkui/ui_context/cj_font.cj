@@ -175,10 +175,9 @@ foreign func FfiFontManagerGetUIFontConfig(): NativeUIFontConfig
 /**
  * class Font
  *
- * <p><strong>NOTE</strong>:
- * <br>You must first use getFont() in UIContext to obtain a Font instance,
+ * NOTE:
+ * You must first use getFont() in UIContext to obtain a Font instance,
  * and then call the APIs using the obtained instance.
- * </p>
  */
 @!APILevel[
     since: "22",

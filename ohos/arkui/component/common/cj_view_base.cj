@@ -191,11 +191,13 @@ foreign {
 
 /**
  * Defines the CustomBuilder Type.
+ * A function type that builds custom UI components.
  */
 public type CustomBuilder = () -> Unit
 
 /**
  * Defines the finish callback type used in transition.
+ * A callback function that is invoked when a transition finishes.
  */
 public type TransitionFinishCallback = (Bool) -> Unit
 

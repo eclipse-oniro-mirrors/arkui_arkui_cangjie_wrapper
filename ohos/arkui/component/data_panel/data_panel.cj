@@ -200,6 +200,8 @@ class FFIVectorNativeLinearGradient {
 public class DataPanelShadowOptions <: MultiShadowOptions {
     /**
      * Current shadow colors.
+     *
+     * @default Consistent with valueColors
      */
     @!APILevel[
         since: "22",

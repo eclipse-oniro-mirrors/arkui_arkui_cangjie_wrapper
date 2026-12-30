@@ -1025,9 +1025,10 @@ public class RichEditorController <: RichEditorBaseController {
     /**
      * Modify span style.
      *
-     * @param { ?Int32 } start
-     * @param { ?Int32 } end
-     * @param { ?RichEditorTextStyle } textStyle
+     * @param { ?Int32 } [start] - The start of updating the span style.
+     * @param { ?Int32 } [end] - The end of updating the span style.
+     * @param { ?RichEditorTextStyle } textStyle - Text style.
+     * @returns { Unit }
      */
     @!APILevel[
         since: "22",

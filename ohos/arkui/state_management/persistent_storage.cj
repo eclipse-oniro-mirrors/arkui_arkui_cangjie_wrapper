@@ -229,10 +229,9 @@ public class PersistentStorage <: Observer {
     }
 
     /**
-     * Inform persisted AppStorage property names.
+     * Return the array of all keys.
      *
-     * @returns { Array<String> } array of AppStorage keys
-     * @throws { BusinessException } 100001 - Internal error.
+     * @returns { Array<String> } the array of all keys
      */
     @!APILevel[
         since: "22",

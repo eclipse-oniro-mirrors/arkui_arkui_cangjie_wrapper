@@ -587,7 +587,7 @@ public class Select <: CommonMethodComponent<Select> & SelectAttribute {
      * Set the width of each option and set whether the option width fit the trigger.
      *
      * @param { ?OptionWidthMode } value - The length of option width and decide option width to fit trigger or content.
-     * @returns { This } The attribute of the select.
+     * @returns { This } The instance of the select.
      */
     @!APILevel[
         since: "22",

@@ -211,8 +211,8 @@ public class Gauge <: CommonMethodComponent<Gauge> & GaugeAttribute {
     /**
      * Set the color of the chart. You can set the solid color and segmented gradient color.
      *
-     * @param { ?Array<(ResourceColor, Int32)> } value - The color array with stop positions, where Int32 is the stop position percentage (0-100).
-     * @returns { This } - The instance of the component.
+     * @param { ?Array<(ResourceColor, Int32)> } value - section colors of gauge drawing.
+     * @returns { This } returns the instance of the Gauge.
      */
     @!APILevel[
         since: "22",

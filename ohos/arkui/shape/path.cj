@@ -29,7 +29,7 @@ foreign {
 }
 
 /**
- * A shape component that renders custom paths defined by SVG path commands.
+ * Defines a path drawing class.
  */
 @!APILevel[
     since: "22",

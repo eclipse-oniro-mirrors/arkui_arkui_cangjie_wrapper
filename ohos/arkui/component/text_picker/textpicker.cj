@@ -177,10 +177,9 @@ public class TextPicker <: CommonMethodComponent<TextPicker> & TextPickerAttribu
     /**
      * Sets the height of each item in the picker.
      *
-     * @param { ?Length } value - Height of each item in the picker. The default value are 56.vp (selected) and 36.vp (unselected).
-     * <br>For the number type, the value range is [0, +∞).
-     * <br>For the string type, only numeric string values, for example, "56", are supported.
-     * @default 56.vp
+     * @param { ?Length } value - Height of each item in the picker. The default value 56.vp (selected) and 36.vp (unselected).
+     *     For the number type, the value range is [0, +∞).
+     *     For the string type, only numeric string values, for example, "56" are supported.
      * @returns { This } Returns TextPicker instance to allow method chaining.
      */
     @!APILevel[
@@ -200,8 +199,7 @@ public class TextPicker <: CommonMethodComponent<TextPicker> & TextPickerAttribu
     /**
      * Sets whether scrolling is loopable.
      *
-     * @param { ?Bool } value - Whether scrolling is loopable. true: loopable; false: not loopable.
-     * @default true
+     * @param { ?Bool } value - Whether scrolling is loopable. true: loopable; false: not loopable. The default value is true.
      * @returns { This } Returns TextPicker instance to allow method chaining.
      */
     @!APILevel[
@@ -216,12 +214,9 @@ public class TextPicker <: CommonMethodComponent<TextPicker> & TextPickerAttribu
     }
 
     /**
-     * Triggered when an item in the picker is selected.
-     * When the picker contains text only or both text and imagery,
-     * value indicates the text of the selected item.
-     * When the picker contains imagery only, value is empty.
+     * Triggered when the text picker snaps to the selected item. Compared to onChange, this API supports the None type for the callback parameter
      *
-     * @param { ?OnTextPickerChangeCallback } callback - The callback of onChange.
+     * @param { ?OnTextPickerChangeCallback } callback - the callback of onChange.
      * @returns { This } Returns TextPicker instance to allow method chaining.
      */
     @!APILevel[

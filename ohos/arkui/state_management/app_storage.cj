@@ -200,12 +200,9 @@ public class AppStorage {
     }
 
     /**
-     * Provide names of all properties in AppStorage.
-     * Same as ES6 Map.prototype.keys().
-     * Same as see LocalStorage.keys().
+     * returns an Array of all environment property keys
      *
-     * @returns { EquatableCollection<String> } Return a Map Iterator.
-     * @throws { BusinessException } 100001 - Internal error.
+     * @returns { EquatableCollection<String> } the array of all keys.
      */
     @!APILevel[
         since: "22",

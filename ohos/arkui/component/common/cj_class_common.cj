@@ -134,7 +134,9 @@ public class Area {
 ]
 public class Position {
     /**
-     * The x-coordinate of the position.
+     * Translation distance along the x-axis.
+     * For the number type, the unit is Vp, and the value range is (-∞, +∞).
+     * For the string type, the value follows the format of length string type.
      */
     @!APILevel[
         since: "22",
@@ -143,7 +145,9 @@ public class Position {
     public var x: ?Length
 
     /**
-     * The y-coordinate of the position.
+     * Translation distance along the y-axis.
+     * For the number type, the unit is Vp, and the value range is (-∞, +∞).
+     * For the string type, the value follows the format of length string type.
      */
     @!APILevel[
         since: "22",
@@ -192,6 +196,8 @@ public class MotionPathOptions {
      * Start point of the motion path.
      * Value range: [0, 1].
      * A value less than 0 or greater than 1 evaluates to the default value **0**.
+     *
+     * @default 0.0
      */
     @!APILevel[
         since: "22",
@@ -200,10 +206,9 @@ public class MotionPathOptions {
     public var from: ?Float64
 
     /**
-     * End point of the motion path.
-     * Value range: [0, 1].
-     * A value less than 0 or greater than 1 evaluates to the default value **1**,
-     * provided that the value of **to** is greater than or equal to the value of **from**.
+     * Top alignment in the vertical direction.
+     *
+     * @default 1.0
      */
     @!APILevel[
         since: "22",
@@ -213,6 +218,8 @@ public class MotionPathOptions {
 
     /**
      * Whether to rotate along the path.
+     *
+     * @default false
      */
     @!APILevel[
         since: "22",
@@ -255,8 +262,9 @@ public class MotionPathOptions {
 public class SharedTransitionOptions {
     /**
      * Animation duration.
-     * <br>Unit: ms.
-     * <br>Value range: [0, +∞).
+     * Default value: **1000**.
+     * Unit: ms.
+     * Value range: [0, +∞).
      *
      * @default 1000
      */
@@ -267,10 +275,7 @@ public class SharedTransitionOptions {
     public var duration: ?Int32
 
     /**
-     * Animation curve.<br>You are advised to specify the curve using the **Curve** or
-     * ** ICurve** type.<br>For the string type, this parameter indicates an animation
-     * interpolation curve. For available values, see the **curve** parameter in
-     * AnimateParam.
+     * Animation curve.
      *
      * @default Curve.Linear
      */
@@ -381,7 +386,7 @@ public class AnimateParam {
     ]
     public var tempo: ?Float32
     /**
-     * Animation curve.
+     * Indicates that the animation starts and ends at a slow speed, CubicBezier(0.42, 0.0, 0.78, 1.0).
      *
      * @default Curve.EaseInOut
      */
@@ -490,8 +495,7 @@ public class AnimateParam {
 }
 
 /**
- * Controls how components are aligned horizontally within their container or relative to an anchor.
- * Provides precise horizontal positioning capabilities for UI layout.
+ * Define the horizontal align rule options of relative container.
  */
 @!APILevel[
     since: "22",
@@ -499,8 +503,7 @@ public class AnimateParam {
 ]
 public class HorizontalAlignParam {
     /**
-     * ID of the component that functions as the anchor point.
-     * Specifies the reference component for relative alignment positioning.
+     * ID of the component that serves as the anchor.
      */
     @!APILevel[
         since: "22",
@@ -509,8 +512,7 @@ public class HorizontalAlignParam {
     public var anchor: ?String
 
     /**
-     * Alignment mode relative to the anchor component.
-     * Defines how this component should be horizontally positioned relative to the anchor.
+     * Horizontal alignment mode relative to the anchor component.
      */
     @!APILevel[
         since: "22",
@@ -535,8 +537,7 @@ public class HorizontalAlignParam {
 }
 
 /**
- * Controls how components are aligned vertically within their container or relative to an anchor.
- * Provides precise vertical positioning capabilities for UI layout.
+ * Define the vertical align rule options of relative container.
  */
 @!APILevel[
     since: "22",
@@ -544,8 +545,7 @@ public class HorizontalAlignParam {
 ]
 public class VerticalAlignParam {
     /**
-     * ID of the component that functions as the anchor point.
-     * Specifies the reference component for relative alignment positioning.
+     * ID of the component that serves as the anchor.
      */
     @!APILevel[
         since: "22",
@@ -554,8 +554,7 @@ public class VerticalAlignParam {
     public var anchor: ?String
 
     /**
-     * Alignment mode relative to the anchor component.
-     * Defines how this component should be vertically positioned relative to the anchor.
+     * Vertical alignment mode relative to the anchor component.
      */
     @!APILevel[
         since: "22",
@@ -635,7 +634,7 @@ public class Bias {
 ]
 public class Fonts {
     /**
-     * Font size.
+     * font size.
      */
     @!APILevel[
         since: "22",
@@ -644,7 +643,7 @@ public class Fonts {
     public var size: ?Length
 
     /**
-     * Font weight.
+     * font weight.
      */
     @!APILevel[
         since: "22",
@@ -653,7 +652,7 @@ public class Fonts {
     public var weight: ?FontWeight
 
     /**
-     * Font family.
+     * font family.
      */
     @!APILevel[
         since: "22",
@@ -662,7 +661,7 @@ public class Fonts {
     public var family: ?String
 
     /**
-     * Font style.
+     * font style.
      */
     @!APILevel[
         since: "22",
@@ -700,7 +699,7 @@ public class Fonts {
 ]
 public class BorderRadiuses {
     /**
-     * top-left property.
+     * top property. value range (-∞, ∞) If value > 0, expand outward elements. Else first shrink by value and then expand outward pixels
      */
     @!APILevel[
         since: "22",
@@ -709,7 +708,7 @@ public class BorderRadiuses {
     public var topLeft: ?Length
 
     /**
-     * top-right property.
+     * Set the indicator to the right.
      */
     @!APILevel[
         since: "22",
@@ -718,7 +717,7 @@ public class BorderRadiuses {
     public var topRight: ?Length
 
     /**
-     * bottom-left property.
+     * bottom property. value range (-∞, ∞) If value > 0, expand outward elements. Else first shrink by value and then expand outward pixels
      */
     @!APILevel[
         since: "22",
@@ -727,7 +726,7 @@ public class BorderRadiuses {
     public var bottomLeft: ?Length
 
     /**
-     * bottom-right property.
+     * bottom-start property.
      */
     @!APILevel[
         since: "22",
@@ -857,8 +856,7 @@ public class Margin {
 }
 
 /**
- * Provides configuration options for rendering shadows behind UI components.
- * Allows fine-tuning of shadow appearance including blur, color, offset, and fill properties.
+ * Define the options of shadow
  */
 @!APILevel[
     since: "22",
@@ -867,9 +865,6 @@ public class Margin {
 public class ShadowOptions {
     /**
      * Blur radius of the shadow.
-     * Controls the softness of the shadow edges. Higher values create more blurred shadows.
-     *
-     * @default 0.0
      */
     @!APILevel[
         since: "22",
@@ -877,7 +872,7 @@ public class ShadowOptions {
     ]
     public var radius: ?Float64
     /**
-     * Specifies the rendering method for the shadow, affecting performance and visual quality.
+     * Defines the dialog's shadow.
      *
      * @default ShadowType.Color
      */
@@ -887,8 +882,7 @@ public class ShadowOptions {
     ]
     public var shadowType: ?ShadowType
     /**
-     * Color of the shadow.
-     * Defines the color tint applied to the shadow. Can be any valid resource color.
+     * Set the icon color
      *
      * @default Black
      */
@@ -898,9 +892,7 @@ public class ShadowOptions {
     ]
     public var color: ?ResourceColor
     /**
-     * Offset of the shadow along the x-axis. Unit is px.
-     * Controls the horizontal positioning of the shadow relative to the component.
-     * Positive values shift the shadow to the right, negative values to the left.
+     * Offset for showing the context menu, which should not cause the menu to extend beyond the screen. NOTE: When the menu is displayed relative to the parent component area, the width or height of the area is automatically counted into the offset based on the placement attribute of the menu. When the menu is displayed above the parent component (that is, placement is set to Placement.TopLeft, Placement.Top, or Placement.TopRight), a positive value of x indicates rightward movement relative to the parent component, and a positive value of y indicates upward movement. When the menu is displayed below the parent component (that is, placement is set to Placement.BottomLeft, Placement.Bottom, or Placement.BottomRight), a positive value of x indicates rightward movement relative to the parent component, and a positive value of y indicates downward movement. When the menu is displayed on the left of the parent component (that is, placement is set to Placement.LeftTop, Placement.Left, or Placement.LeftBottom), a positive value of x indicates leftward movement relative to the parent component, and a positive value of y indicates downward movement. When the menu is displayed on the right of the parent component (that is, placement is set to Placement.RightTop, Placement.Right, or Placement.RightBottom), a positive value of x indicates rightward movement relative to the parent component, and a positive value of y indicates downward movement. If the display position of the menu is adjusted (different from the main direction of the initial placement value), the offset value is invalid
      *
      * @default 0.0
      */
@@ -910,9 +902,7 @@ public class ShadowOptions {
     ]
     public var offsetX: ?Float64
     /**
-     * Offset of the shadow along the y-axis. Unit is px.
-     * Controls the vertical positioning of the shadow relative to the component.
-     * Positive values shift the shadow downward, negative values upward.
+     * Offset of the shadow along the y-axis. Unit is px. Default value is 0.
      *
      * @default 0.0
      */
@@ -922,10 +912,11 @@ public class ShadowOptions {
     ]
     public var offsetY: ?Float64
     /**
-     * Whether to fill the inside of the component with shadow. **true**: Fill
+     * Whether to fill the inside of the component with shadow. true: Fill
      * the inside of the component with shadow.
-     * <br>**false**: Do not fill the inside of the component with shadow.
-     * <br>**NOTE**<br>This attribute does not take effect in textShadow.
+     * false: Do not fill the inside of the component with shadow.
+     * The default value is false.
+     * NOTE: This attribute does not take effect in textShadow.
      *
      * @default false
      */
@@ -1134,8 +1125,7 @@ protected func parseOffset(offset: Offset): NativeOffset {
 }
 
 /**
- * Defines the frame rate range for animations, allowing control over animation smoothness and performance.
- * Provides fine-grained control over animation frame rates for optimal balance between visual quality and resource usage.
+ * class for ExpectedFrameRateRange.
  */
 @!APILevel[
     since: "22",
@@ -1143,7 +1133,7 @@ protected func parseOffset(offset: Offset): NativeOffset {
 ]
 public class ExpectedFrameRateRange {
     /**
-     * Specifies the lowest acceptable frame rate for the animation.
+     * The minimum animation drawing FPS.
      * The minimum value should be less than or equal to the maximum value.
      */
     @!APILevel[
@@ -1152,7 +1142,7 @@ public class ExpectedFrameRateRange {
     ]
     public var min: ?Int32
     /**
-     * Specifies the highest desired frame rate for the animation.
+     * The maximum animation drawing FPS.
      * The maximum value should be greater than or equal to the minimum value.
      */
     @!APILevel[
@@ -1162,7 +1152,6 @@ public class ExpectedFrameRateRange {
     public var max: ?Int32
     /**
      * The expected frame rate of dynamical callback rate range.
-     * Represents the target frame rate that the animation should attempt to maintain.
      * The value should be between the minimum and maximum value.
      * Otherwise, the actual callback rate will be dynamically
      * adjusted to better align with other animation sources.
@@ -1205,8 +1194,8 @@ public class ExpectedFrameRateRange {
 public class AlignRuleOption {
     /**
      * Left alignment.
-     * <br>anchor: ID of the component that functions as the anchor point.
-     * <br>align: alignment mode relative to the anchor component.
+     * anchor: ID of the component that functions as the anchor point.
+     * align: alignment mode relative to the anchor component.
      */
     @!APILevel[
         since: "22",
@@ -1215,9 +1204,7 @@ public class AlignRuleOption {
     public var left: ?HorizontalAlignParam
 
     /**
-     * Right alignment.
-     * <br>anchor: ID of the component that functions as the anchor point.
-     * <br>align: alignment mode relative to the anchor component.
+     * right property. value range (-∞, ∞) If value > 0, expand outward elements. Else first shrink by value and then expand outward pixels
      */
     @!APILevel[
         since: "22",
@@ -1226,9 +1213,7 @@ public class AlignRuleOption {
     public var right: ?HorizontalAlignParam
 
     /**
-     * Horizontal center alignment.
-     * <br>anchor: ID of the component that functions as the anchor point.
-     * <br>align: alignment mode relative to the anchor component.
+     * Center alignment in the horizontal direction.
      */
     @!APILevel[
         since: "22",
@@ -1237,9 +1222,7 @@ public class AlignRuleOption {
     public var middle: ?HorizontalAlignParam
 
     /**
-     * Top alignment.
-     * <br>anchor: ID of the component that functions as the anchor point.
-     * <br>align: alignment mode relative to the anchor component.
+     * Top alignment in the vertical direction.
      */
     @!APILevel[
         since: "22",
@@ -1248,9 +1231,7 @@ public class AlignRuleOption {
     public var top: ?VerticalAlignParam
 
     /**
-     * Bottom alignment.
-     * <br>anchor: ID of the component that functions as the anchor point.
-     * <br>align: alignment mode relative to the anchor component.
+     * Bottom alignment in the vertical direction.
      */
     @!APILevel[
         since: "22",
@@ -1259,9 +1240,7 @@ public class AlignRuleOption {
     public var bottom: ?VerticalAlignParam
 
     /**
-     * Vertical center alignment.
-     * <br>anchor: ID of the component that functions as the anchor point.
-     * <br>align: alignment mode relative to the anchor component.
+     * Center alignment in the vertical direction.
      */
     @!APILevel[
         since: "22",
@@ -1271,8 +1250,8 @@ public class AlignRuleOption {
 
     /**
      * Offset of the component under the anchor constraints.
-     * <br>The value is the ratio of the distance to the left/upper anchor to the total distance between anchors.
-     * The Bias default value is horizontal: 0.5 and vertical: 0.5.
+     * The value is the ratio of the distance to the left/upper anchor to the total distance between anchors.
+     * @default horizontal: 0.5, vertical: 0.5
      */
     @!APILevel[
         since: "22",
@@ -1397,9 +1376,8 @@ public open class MultiShadowOptions {
     protected var impl: MultiShadowOptionsImpl = MultiShadowOptionsImpl()
     /**
      * Shadow blur radius. Unit: vp.
-     * <p>**NOTE**:
-     * <br>A value less than or equal to 0 is handled as the default value.
-     * </p>
+     * NOTE:
+     * A value less than or equal to 0 is handled as the default value.
      *
      * @default 20
      */
@@ -1479,7 +1457,7 @@ public class PickerTextStyle {
 }
 
 /**
- * Provide a class for the text style of picker.
+ * Defines the font used for text.
  */
 @!APILevel[
     since: "22",
@@ -1540,7 +1518,7 @@ public class Font {
     }
 }
 
-/*
+/**
  * Defines a bindable property.
  */
 @!APILevel[
@@ -1549,12 +1527,12 @@ public class Font {
 ]
 public class Bindable<T> {
     /**
-     * Defines value of the bindable property.
+     * The value attribute of the param element.
      */
     public let value: T
 
     /**
-     * Defines the callback of the bindable property which will be invoked when the property value changes.
+     * Callback invoked when the selected item in the picker changes.
      */
     public let onChange: (T) -> Unit
     /**

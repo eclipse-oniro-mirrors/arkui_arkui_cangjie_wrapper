@@ -33,10 +33,10 @@ foreign func FfiOHOSAceFrameworkComponentIdSendKeyEvent(cJKeyEvent: CJKeyEvent):
 foreign func FfiOHOSAceFrameworkComponentIdSendMouseEvent(cJMouseEvent: CJMouseEvent): Bool
 
 /**
- * Obtains all attributes of the component with the specified ID.
+ * All checkboxes are selected.
  *
  * @param { String } id - ID of the component for which the event is to be sent.
- * @returns { String }
+ * @returns { String } All attributes of the component.
  */
 @!APILevel[
     since: "22",
@@ -57,7 +57,7 @@ public func getInspectorByKey(id: String): String {
 /**
  * Get components tree.
  *
- * @returns { String }
+ * @returns { String } Components tree.
  */
 @!APILevel[
     since: "22",
@@ -73,12 +73,12 @@ public func getInspectorTree(): String {
 }
 
 /**
- * Sends an event to the component with the specified ID.
+ * The user moves the thumb by touching or clicking the track.
  *
  * @param { String } id - ID of the component for which the event is to be sent.
  * @param { IntNative } action - Type of the event to be sent. The options are as follows: Click event: 10 LongClick: 11.
  * @param { String } params - Event parameters. If there is no parameter, pass an empty string "".
- * @returns { Bool }
+ * @returns { Bool } True if the event is sent successfully, false otherwise.
  */
 @!APILevel[
     since: "22",
@@ -98,7 +98,7 @@ public func sendEventByKey(id: String, action: IntNative, params: String): Bool 
  * Send touch event.
  *
  * @param { TouchObject } event - TouchObject to be sent.
- * @returns { Bool }
+ * @returns { Bool } True if the event is sent successfully, false otherwise.
  */
 @!APILevel[
     since: "22",
@@ -114,7 +114,7 @@ public func sendTouchEvent(event: TouchObject): Bool {
  * Send key event.
  *
  * @param { KeyEvent } event - KeyEvent to be sent.
- * @returns { Bool }
+ * @returns { Bool } True if the event is sent successfully, false otherwise.
  */
 @!APILevel[
     since: "22",
@@ -133,7 +133,7 @@ public func sendKeyEvent(event: KeyEvent): Bool {
  * Send mouse event.
  *
  * @param { MouseEvent } event - MouseEvent to be sent.
- * @returns { Bool }
+ * @returns { Bool } True if the event is sent successfully, false otherwise.
  */
 @!APILevel[
     since: "22",

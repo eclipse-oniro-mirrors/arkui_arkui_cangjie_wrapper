@@ -31,7 +31,8 @@ import ohos.business_exception.BusinessException
 ]
 public enum IndexerAlign {
     /**
-     * A dialog box is displayed on the right of the index bar.
+     * Right to left
+     *
      */
     @!APILevel[
         since: "22",
@@ -40,7 +41,8 @@ public enum IndexerAlign {
     Left
     |
     /**
-     * A dialog box is displayed on the left of the index bar.
+     * From left to right
+     *
      */
     @!APILevel[
         since: "22",
@@ -79,7 +81,7 @@ public enum IndexerAlign {
 }
 
 /**
- * Declare the type of input box
+ * Declare the type of input box.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -88,7 +90,7 @@ public enum IndexerAlign {
 ]
 public enum InputType {
     /**
-     * Basic input mode.
+     * Default State
      */
     @!APILevel[
         since: "22",
@@ -108,10 +110,9 @@ public enum InputType {
     /**
      * E-mail address input mode.
      *
-     * <p><strong>NOTE</strong>:
-     * <br>This mode accepts only digits, letters, underscores (_), dots (.),
+     * NOTE:
+     * This mode accepts only digits, letters, underscores (_), dots (.),
      * and the following special characters: ! # $ % & ' " * + - / = ? ^ ` { | } ~ @ (which can only appear once)
-     * </p>
      */
     @!APILevel[
         since: "22",
@@ -122,13 +123,11 @@ public enum InputType {
     /**
      * Password entry mode.
      *
-     * <p><strong>NOTE</strong>:
-     * <br>An eye icon is used to show or hide the password.
-     * <br>By default, the entered characters are temporarily shown before being obscured by dots;
-     * they are directly obscured by dots since API version 12 on certain devices.
-     * <br>The password input mode does not support underlines.
-     * <br>If Password Vault is enabled, autofill is available for the username and password.
-     * </p>
+     * NOTE:
+     * An eye icon is used to show or hide the password.
+     * By default, the entered characters are temporarily shown before being obscured by dots;
+     * The password input mode does not support underlines.
+     * If Password Vault is enabled, autofill is available for the username and password.
      */
     @!APILevel[
         since: "22",
@@ -246,7 +245,7 @@ public enum EnterKeyType {
     ]
     Go |
     /**
-     * Search.
+     * search component type
      */
     @!APILevel[
         since: "22",
@@ -270,7 +269,7 @@ public enum EnterKeyType {
     ]
     Next |
     /**
-     * Done.
+     * After refresh, return to the initial state.
      */
     @!APILevel[
         since: "22",
@@ -363,7 +362,7 @@ public enum FlexDirection {
 }
 
 /**
- * FlexDirection enumeration description
+ * FlexWrap enumeration description
  */
 @Derive[Equatable]
 @!APILevel[
@@ -372,7 +371,7 @@ public enum FlexDirection {
 ]
 public enum FlexWrap {
     /**
-     * The Flex container has a single row/column layout of elements, and children are allowed to go beyond the container.
+     * The Flex container has a single row/column layout of elements, and children are not allowed to go beyond the container.
      */
     @!APILevel[
         since: "22",
@@ -417,8 +416,8 @@ public enum FlexWrap {
 ]
 public enum FlexAlign {
     /**
-     * The element is aligned at the head of the principal axis,
-     * the first element is aligned with the head of the row, and subsequent elements are aligned with the previous one.
+     * The value of menu align type start
+     *
      */
     @!APILevel[
         since: "22",
@@ -435,8 +434,7 @@ public enum FlexAlign {
     ]
     Center |
     /**
-     * The element is aligned at the tail of the principal axis,
-     * the last element is aligned at the end of the row, and the other elements are aligned with the next.
+     * Align the head of the cross axis direction.
      */
     @!APILevel[
         since: "22",
@@ -497,7 +495,7 @@ public enum FlexAlign {
 ]
 public enum ItemAlign {
     /**
-     * Use the default configuration in the Flex container.
+     * Defines menu automatically haptic feedback.
      */
     @!APILevel[
         since: "22",
@@ -506,7 +504,8 @@ public enum ItemAlign {
     Auto
     |
     /**
-     * The element is in the Flex container with the cross-axis direction head aligned.
+     * Start edge of the window,
+     * which is the left edge for left-to-right scripts and the right edge for right-to-left scripts.
      */
     @!APILevel[
         since: "22",
@@ -524,7 +523,8 @@ public enum ItemAlign {
     Center
     |
     /**
-     * The element is bottom aligned in the Flex container with the cross axis direction.
+     * End edge of the window,
+     * which is the right edge for left-to-right scripts and the left edge for right-to-left scripts.
      */
     @!APILevel[
         since: "22",
@@ -533,7 +533,7 @@ public enum ItemAlign {
     End
     |
     /**
-     * Element In the Flex container, the cross-axis direction text baseline is aligned.
+     * The source image's slices are stretched to fill the border box.
      */
     @!APILevel[
         since: "22",
@@ -542,7 +542,7 @@ public enum ItemAlign {
     Stretch
     |
     /**
-     * Element In a Flex container, the fill is stretched across the axis and, when no dimension is set, to the container size.
+     * Element In the Flex container, the cross-axis direction text baseline is aligned.
      */
     @!APILevel[
         since: "22",
@@ -565,7 +565,7 @@ public enum ItemAlign {
 }
 
 /**
- * Declare the type of status button
+ * Declare the type of status button.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -582,7 +582,7 @@ public enum ToggleType {
     ]
     Checkbox |
     /**
-     * Switch
+     * Switch component type.
      */
     @!APILevel[
         since: "22",
@@ -590,7 +590,7 @@ public enum ToggleType {
     ]
     Switch |
     /**
-     * Button
+     * The two ends of the dividing line are parallel lines.
      */
     @!APILevel[
         since: "22",
@@ -610,7 +610,7 @@ public enum ToggleType {
 }
 
 /**
- * Text style
+ * Text style.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -681,7 +681,8 @@ public enum Alignment {
     TopStart
     |
     /**
-     * The top is centered horizontally.
+     * The top is centered horizontally
+     *
      */
     @!APILevel[
         since: "22",
@@ -699,7 +700,7 @@ public enum Alignment {
     TopEnd
     |
     /**
-     * The starting end is centered longitudinally.
+     * Effective only for the starting edge.
      */
     @!APILevel[
         since: "22",
@@ -708,7 +709,7 @@ public enum Alignment {
     Start
     |
     /**
-     * Center horizontal and vertical.
+     * Center sheet.
      */
     @!APILevel[
         since: "22",
@@ -717,7 +718,7 @@ public enum Alignment {
     Center
     |
     /**
-     * The tail end is centered longitudinally.
+     * End edge.
      */
     @!APILevel[
         since: "22",
@@ -735,7 +736,8 @@ public enum Alignment {
     BottomStart
     |
     /**
-     * The bottom is centered horizontally.
+     * From the top down
+     *
      */
     @!APILevel[
         since: "22",
@@ -779,7 +781,7 @@ public enum Alignment {
 ]
 public enum HorizontalAlign {
     /**
-     * Aligns the start end in the language direction.
+     * Effective only for the starting edge.
      */
     @!APILevel[
         since: "22",
@@ -797,7 +799,7 @@ public enum HorizontalAlign {
     Center
     |
     /**
-     * Aligns the ends in the language direction.
+     * Effective only for the end edge.
      */
     @!APILevel[
         since: "22",
@@ -826,7 +828,7 @@ public enum HorizontalAlign {
 ]
 public enum VerticalAlign {
     /**
-     * Top alignment.
+     * Top edge.
      */
     @!APILevel[
         since: "22",
@@ -835,7 +837,7 @@ public enum VerticalAlign {
     Top
     |
     /**
-     * Center alignment. The default alignment mode is used.
+     * Center sheet.
      */
     @!APILevel[
         since: "22",
@@ -844,7 +846,7 @@ public enum VerticalAlign {
     Center
     |
     /**
-     * Bottom alignment.
+     * Bottom edge.
      */
     @!APILevel[
         since: "22",
@@ -864,7 +866,7 @@ public enum VerticalAlign {
 }
 
 /**
- * The font weight of the text
+ * The font weight of the text.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -900,7 +902,7 @@ public enum FontWeight {
     Bolder
     |
     /**
-     * Defines a lighter value than [Inherited Value]..
+     * Defines a lighter value than [Inherited Value].
      */
     @!APILevel[
         since: "22",
@@ -909,7 +911,7 @@ public enum FontWeight {
     Lighter
     |
     /**
-     * Defines a value that is more centered than [Inherited Value].
+     * The sheet height is half of the screen height.
      */
     @!APILevel[
         since: "22",
@@ -1081,7 +1083,8 @@ public enum FontWeight {
 ]
 public enum BarPosition {
     /**
-     * When the vertical attribute method is set to true, the tab is on the left of the container. When the vertical property method is set to false, the tab is at the top of the container.
+     * Start edge of the window, which is the left edge for left-to-right
+     * scripts and the right edge for right-to-left scripts.
      */
     @!APILevel[
         since: "22",
@@ -1089,7 +1092,8 @@ public enum BarPosition {
     ]
     Start |
     /**
-     * When the vertical attribute method is set to true, the tab is located on the right of the container. When the vertical property method is set to false, the tab is at the bottom of the container.
+     * End edge of the window, which is the right edge for left-to-right scripts
+     * and the left edge for right-to-left scripts.
      */
     @!APILevel[
         since: "22",
@@ -1148,7 +1152,7 @@ public enum BarMode {
 }
 
 /**
- * Define the type of shadow
+ * Define the type of shadow.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -1157,7 +1161,7 @@ public enum BarMode {
 ]
 public enum ShadowType {
     /**
-     * Color.
+     * Define a color type of shadow.
      */
     @!APILevel[
         since: "22",
@@ -1193,7 +1197,7 @@ public enum ShadowType {
 ]
 public enum TextDecorationType {
     /**
-     * Do not use text decorative lines.
+     * Show none style
      */
     @!APILevel[
         since: "22",
@@ -1260,7 +1264,7 @@ public enum TextDecorationType {
 ]
 public enum TextAlign {
     /**
-     * The text is aligned in the same direction as the writing
+     * Effective only for the starting edge.
      */
     @!APILevel[
         since: "22",
@@ -1269,7 +1273,7 @@ public enum TextAlign {
     Start
     |
     /**
-     * Center the text.
+     * Center sheet.
      */
     @!APILevel[
         since: "22",
@@ -1278,7 +1282,7 @@ public enum TextAlign {
     Center
     |
     /**
-     * The text is aligned in the opposite direction of writing
+     * Effective only for the end edge.
      */
     @!APILevel[
         since: "22",
@@ -1326,7 +1330,7 @@ public enum TextAlign {
 ]
 public enum TextOverflow {
     /**
-     * When the text overflows its dimensions, the text will not be cropped.
+     * When the text overflows its dimensions, the text will be cropped and displayed.
      */
     @!APILevel[
         since: "22",
@@ -1344,7 +1348,7 @@ public enum TextOverflow {
     Ellipsis
     |
     /**
-     * When the text overflows its dimensions, the text will not be cropped.
+     * Sheet will not aovid keyboard.
      */
     @!APILevel[
         since: "22",
@@ -1374,7 +1378,7 @@ public enum TextOverflow {
 }
 
 /**
- * Enum of word break
+ * Enum of word break.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -1392,7 +1396,7 @@ public enum WordBreak {
     Normal
     |
     /**
-     * Non-CJK text be wrapped at any character
+     * Non-CJK text be wrapped at any character.
      */
     @!APILevel[
         since: "22",
@@ -1498,7 +1502,7 @@ public enum ImageRepeat {
 }
 
 /**
- * ImageSize enumeration description
+ * ImageSize enumeration description.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -1516,7 +1520,7 @@ public enum ImageSize {
     Contain
     |
     /**
-     * Keep the aspect ratio to zoom in or out the image so that both sides of the image are greater than or equal to the display boundary.
+     * Keep the aspect ratio to zoom out or zoom in so that both sides of the image are greater than or equal to the display boundary.
      */
     @!APILevel[
         since: "22",
@@ -1525,7 +1529,7 @@ public enum ImageSize {
     Cover
     |
     /**
-     * Keep the scale of the original image unchanged.
+     * Defines menu automatically haptic feedback.
      */
     @!APILevel[
         since: "22",
@@ -1632,7 +1636,7 @@ public enum ShadowStyle {
 }
 
 /**
- * Letter type in text
+ * Letter type in text.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -1650,7 +1654,7 @@ public enum TextCase {
     Normal
     |
     /**
-     * The text is all lowercase.
+     * Bilinear Interpolation.
      */
     @!APILevel[
         since: "22",
@@ -1706,7 +1710,7 @@ public enum BorderStyle {
     Dashed
     |
     /**
-     * Displays as a series of dots with a radius of half the borderWidth.
+     * Dotted border. The radius of a dot is half of outlineWidth.
      */
     @!APILevel[
         since: "22",
@@ -1762,7 +1766,7 @@ public enum ImageFit {
     Cover
     |
     /**
-     * Adaptive display
+     * Modal modal automatically.
      */
     @!APILevel[
         since: "22",
@@ -1771,7 +1775,7 @@ public enum ImageFit {
     Auto
     |
     /**
-     * Keep the original size and display it in the center.
+     * None mode. Source and target staty in the original level in the hierarchy during geometry transition.
      */
     @!APILevel[
         since: "22",
@@ -1942,7 +1946,7 @@ public enum Direction {
     Rtl
     |
     /**
-     * Use the default layout direction.
+     * Automatically resize preview based on the layout area.
      */
     @!APILevel[
         since: "22",
@@ -1963,6 +1967,7 @@ public enum Direction {
 
 /**
  * Enumerates the scrolling directions.
+ * Defines the allowed scroll directions for scrollable components.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -1971,7 +1976,7 @@ public enum Direction {
 ]
 public enum ScrollDirection {
     /**
-     * Only vertical scrolling is supported.
+     * Longitudinal arrangement
      */
     @!APILevel[
         since: "22",
@@ -1980,7 +1985,7 @@ public enum ScrollDirection {
     Vertical
     |
     /**
-     * Only horizontal scrolling is supported.
+     * Horizontal arrangement
      */
     @!APILevel[
         since: "22",
@@ -2020,6 +2025,7 @@ public enum ScrollDirection {
 
 /**
  * Content scroll direction.
+ * Specifies the orientation of scroll bars in scrollable components.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -2029,6 +2035,7 @@ public enum ScrollDirection {
 public enum ScrollBarDirection {
     /**
      * Vertical scrolling is supported.
+     * The scroll bar is oriented vertically, indicating content that can be scrolled up and down.
      */
     @!APILevel[
         since: "22",
@@ -2038,6 +2045,7 @@ public enum ScrollBarDirection {
     |
     /**
      * Horizontal scrolling is supported.
+     * The scroll bar is oriented horizontally, indicating content that can be scrolled left and right.
      */
     @!APILevel[
         since: "22",
@@ -2084,10 +2092,11 @@ public enum SliderChangeMode {
     |
     /**
      * The user stops dragging the slider by lifting their finger or releasing the mouse device.
-     * <p><strong>NOTE</strong>:
-     * <br>The trigger occurs when an invalid value is restored to the default value, that is, when the value is set to
+     * NOTE:
+     * The trigger occurs when an invalid value is restored to the default value, that is, when the value is set to
      * less than min or greater than max.
-     * </p>
+     *
+     * Triggered when the user completes their interaction with the slider, releasing the thumb control.
      */
     @!APILevel[
         since: "22",
@@ -2096,7 +2105,7 @@ public enum SliderChangeMode {
     End
     |
     /**
-     * The user moves the thumb by touching or clicking the track.
+     * The user moves the thumb by touching or clicking the track
      */
     @!APILevel[
         since: "22",
@@ -2173,7 +2182,7 @@ public enum SliderStyle {
 }
 
 /**
- * The interpolation effect of the image.
+ * Cubic interpolation offers the highest interpolation quality, but may impact image rendering speed.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -2182,7 +2191,7 @@ public enum SliderStyle {
 ]
 public enum ImageInterpolation {
     /**
-     * Do not use interpolated image data.
+     * Not a special node or other media types.
      */
     @!APILevel[
         since: "22",
@@ -2191,7 +2200,7 @@ public enum ImageInterpolation {
     None
     |
     /**
-     * High usage of interpolated image data may affect the speed of image rendering.
+     * Cubic interpolation offers the highest interpolation quality, but may impact image rendering speed.
      */
     @!APILevel[
         since: "22",
@@ -2200,7 +2209,7 @@ public enum ImageInterpolation {
     High
     |
     /**
-     * Interpolated image data is used moderately.
+     * MipMap Interpolation.
      */
     @!APILevel[
         since: "22",
@@ -2209,7 +2218,7 @@ public enum ImageInterpolation {
     Medium
     |
     /**
-     * Low usage of interpolated image data.
+     * Bilinear Interpolation.
      */
     @!APILevel[
         since: "22",
@@ -2231,6 +2240,7 @@ public enum ImageInterpolation {
 
 /**
  * Used to set the status of the scroll bar.
+ * Controls the visibility behavior of scroll bars in scrollable components.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -2239,7 +2249,7 @@ public enum ImageInterpolation {
 ]
 public enum BarState {
     /**
-     * Not displayed.
+     * Not displayed
      */
     @!APILevel[
         since: "22",
@@ -2249,6 +2259,8 @@ public enum BarState {
     |
     /**
      * On-demand display (displayed when you touch it and disappears after 2 seconds).
+     * The scroll bar is hidden by default, but appears when the user interacts with the scrollable area
+     * and automatically disappears after a short timeout period.
      */
     @!APILevel[
         since: "22",
@@ -2257,7 +2269,7 @@ public enum BarState {
     Auto
     |
     /**
-     * Resident display.
+     * Resident display
      */
     @!APILevel[
         since: "22",
@@ -2277,7 +2289,8 @@ public enum BarState {
 }
 
 /**
- * Controls the display or hide of the current component
+ * Controls the display or hide of the current component.
+ * Defines the visibility states of UI components, affecting both rendering and layout behavior.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -2286,7 +2299,7 @@ public enum BarState {
 ]
 public enum Visibility {
     /**
-     * Resident display.
+     * Show
      */
     @!APILevel[
         since: "22",
@@ -2296,6 +2309,7 @@ public enum Visibility {
     |
     /**
      * Hide, but participate in layout for placeholder.
+     * The component is visually hidden but still occupies space in the layout as a placeholder.
      */
     @!APILevel[
         since: "22",
@@ -2304,7 +2318,7 @@ public enum Visibility {
     Hidden
     |
     /**
-     * Hides but does not participate in layout and does not take place.
+     * The edge of the viewport is in the position of none.
      */
     @!APILevel[
         since: "22",
@@ -2333,7 +2347,7 @@ public enum Visibility {
 ]
 public enum LineCapStyle {
     /**
-     * The two ends of the dividing line are parallel lines.
+     * The two ends of the dividing line are parallel lines
      */
     @!APILevel[
         since: "22",
@@ -2342,7 +2356,7 @@ public enum LineCapStyle {
     Butt
     |
     /**
-     * The two ends of the dividing line are semicircles.
+     * Connect path segments using sharp corners.
      */
     @!APILevel[
         since: "22",
@@ -2351,7 +2365,7 @@ public enum LineCapStyle {
     Round
     |
     /**
-     * Extends half a circle at the end of the path with a width equal to half the line width and a height equal to the line width.
+     * Extends half a circle at the end of the path with a width equal to half the dividing line width and a height equal to the dividing line width.
      */
     @!APILevel[
         since: "22",
@@ -2438,7 +2452,7 @@ public enum ProgressType {
 }
 
 /**
- * Image Rendering Mode.
+ * Defines the drag preview mode.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -2484,7 +2498,7 @@ public enum ImageRenderMode {
 ]
 public enum NavigationType {
     /**
-     * Jump to the next page.
+     * Create a new page to cover the current. The old page is remained and kept in the stack.
      */
     @!APILevel[
         since: "22",
@@ -2502,7 +2516,7 @@ public enum NavigationType {
     Replace
     |
     /**
-     * Return to the previous page.
+     * Mouse Back Button.
      */
     @!APILevel[
         since: "22",
@@ -2531,7 +2545,7 @@ public enum NavigationType {
 ]
 public enum SwiperDisplayMode {
     /**
-     * Carousel map extension.
+     * The source image's slices are stretched to fill the border box.
      */
     @!APILevel[
         since: "22",
@@ -2604,7 +2618,7 @@ public enum Curve {
     EaseOut
     |
     /**
-     * Indicates that the animation starts and ends at a slow speed, CubicBezier(0.42, 0.0, 0.78, 1.0).
+     * Indicates that the animation starts and ends at a slow speed, CubicBezier(0.42, 0.0, 0.78, 1.0)
      */
     @!APILevel[
         since: "22",
@@ -2677,6 +2691,8 @@ public enum Curve {
     |
     /**
      * Damping curve, CubicBezier(0.2, 0.0, 0.2, 1.0).
+     * Animation curve that mimics physical damping behavior.
+     * Provides a natural spring-like motion that overshoots slightly before settling.
      */
     @!APILevel[
         since: "22",
@@ -2733,7 +2749,7 @@ public enum EdgeEffect {
     Fade
     |
     /**
-     * Sliding to the edge has no effect.
+     * The edge of the viewport is in the position of none.
      */
     @!APILevel[
         since: "22",
@@ -2763,6 +2779,7 @@ public enum EdgeEffect {
 public enum Edge {
     /**
      * The top is centered horizontally.
+     * Refers to the top edge of a component or container, typically used for positioning elements at the top center.
      */
     @!APILevel[
         since: "22",
@@ -2772,6 +2789,7 @@ public enum Edge {
     |
     /**
      * Align the head of the cross axis direction.
+     * Refers to the start edge in the cross axis direction, which is left in LTR layouts and right in RTL layouts.
      */
     @!APILevel[
         since: "22",
@@ -2781,6 +2799,7 @@ public enum Edge {
     |
     /**
      * The bottom is centered horizontally.
+     * Refers to the bottom edge of a component or container, typically used for positioning elements at the bottom center.
      */
     @!APILevel[
         since: "22",
@@ -2860,12 +2879,7 @@ public enum Edge {
 }
 
 /**
- * the position of Corresponding enum in Native:
- * Path: /frameworks/core/components/common/properties/placement.h
- * Identifier: Placement
- */
-/**
- * Placement enumeration description
+ * Placement enumeration description.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -2874,7 +2888,7 @@ public enum Edge {
 ]
 public enum Placement {
     /**
-     * Left placement
+     * Left placement.
      */
     @!APILevel[
         since: "22",
@@ -2883,7 +2897,7 @@ public enum Placement {
     Left
     |
     /**
-     * Right placement
+     * Right placement.
      */
     @!APILevel[
         since: "22",
@@ -2892,7 +2906,7 @@ public enum Placement {
     Right
     |
     /**
-     * Top placement
+     * Top placement.
      */
     @!APILevel[
         since: "22",
@@ -2901,7 +2915,7 @@ public enum Placement {
     Top
     |
     /**
-     * Bottom placement
+     * Bottom placement.
      */
     @!APILevel[
         since: "22",
@@ -2946,7 +2960,7 @@ public enum Placement {
     BottomRight
     |
     /**
-     * LeftTop placement
+     * Top Left
      */
     @!APILevel[
         since: "22",
@@ -2955,7 +2969,7 @@ public enum Placement {
     LeftTop
     |
     /**
-     * LeftBottom placement
+     * Left Bottom
      */
     @!APILevel[
         since: "22",
@@ -2964,7 +2978,7 @@ public enum Placement {
     LeftBottom
     |
     /**
-     * RightTop placement
+     * Right Top
      */
     @!APILevel[
         since: "22",
@@ -2973,7 +2987,7 @@ public enum Placement {
     RightTop
     |
     /**
-     * RightBottom placement
+     * Right Bottom
      */
     @!APILevel[
         since: "22",
@@ -3013,12 +3027,7 @@ public enum Placement {
 }
 
 /**
- * the position of Corresponding enum in Native:
- * Path: /frameworks/core/components/common/properties/paint_state.h
- * Identifier: LineJoinStyle
- */
-/**
- * Line Join Style
+ * Line Join Style.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -3345,7 +3354,7 @@ protected enum GlobalCompositeOperation {
 }
 
 /**
- * Sets the image smoothness attribute.
+ * Smoothness level of the current image.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -3354,7 +3363,7 @@ protected enum GlobalCompositeOperation {
 ]
 public enum ImageSmoothingQuality {
     /**
-     * (default)low
+     * Bilinear Interpolation.
      */
     @!APILevel[
         since: "22",
@@ -3363,7 +3372,7 @@ public enum ImageSmoothingQuality {
     Low
     |
     /**
-     * Medium
+     * MipMap Interpolation.
      */
     @!APILevel[
         since: "22",
@@ -3372,7 +3381,7 @@ public enum ImageSmoothingQuality {
     Medium
     |
     /**
-     * height
+     * Cubic interpolation offers the highest interpolation quality, but may impact image rendering speed.
      */
     @!APILevel[
         since: "22",
@@ -3402,6 +3411,8 @@ public enum ImageSmoothingQuality {
 public enum GestureMask {
     /**
      * High-priority response to the current gesture.When the current gesture fails to be recognized, other gesture responses are triggered.For gestures with the same priority, responses are performed based on the recognition sequence.
+     * Standard gesture recognition mode where gestures are processed in priority order.
+     * If a high-priority gesture is not recognized, lower-priority gestures are given a chance to be recognized.
      */
     @!APILevel[
         since: "22",
@@ -3429,7 +3440,7 @@ public enum GestureMask {
 }
 
 /**
- * Creating an Object
+ * Only vertical scrolling is supported.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -3438,7 +3449,7 @@ public enum GestureMask {
 ]
 public enum SwipeDirection {
     /**
-     * Sliding horizontally.
+     * Only horizontal scrolling is supported.
      */
     @!APILevel[
         since: "22",
@@ -3447,7 +3458,7 @@ public enum SwipeDirection {
     Horizontal
     |
     /**
-     * Sliding Vertical
+     * Only vertical scrolling is supported.
      */
     @!APILevel[
         since: "22",
@@ -3456,7 +3467,8 @@ public enum SwipeDirection {
     Vertical
     |
     /**
-     * Sliding in all directions.
+     * All checkboxes are selected
+     *
      */
     @!APILevel[
         since: "22",
@@ -3476,7 +3488,7 @@ public enum SwipeDirection {
 }
 
 /**
- * Creating an Object
+ * Creating an Object.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -3485,7 +3497,7 @@ public enum SwipeDirection {
 ]
 public enum PanDirection {
     /**
-     * Default.
+     * No transition animation for the modal.
      */
     @!APILevel[
         since: "22",
@@ -3494,7 +3506,7 @@ public enum PanDirection {
     None
     |
     /**
-     * Sliding left.
+     * Pan gesture recognizes movement to the left.
      */
     @!APILevel[
         since: "22",
@@ -3503,7 +3515,7 @@ public enum PanDirection {
     Left
     |
     /**
-     * Sliding right.
+     * Pan gesture recognizes movement to the right.
      */
     @!APILevel[
         since: "22",
@@ -3512,7 +3524,7 @@ public enum PanDirection {
     Right
     |
     /**
-     * Sliding horizontally.
+     * Pan gesture recognizes horizontal movement (both left and right).
      */
     @!APILevel[
         since: "22",
@@ -3521,7 +3533,7 @@ public enum PanDirection {
     Horizontal
     |
     /**
-     * Sliding up.
+     * The key is released
      */
     @!APILevel[
         since: "22",
@@ -3530,7 +3542,7 @@ public enum PanDirection {
     Up
     |
     /**
-     * Sliding Down.
+     * Triggered when the mouse is pressed.
      */
     @!APILevel[
         since: "22",
@@ -3539,7 +3551,7 @@ public enum PanDirection {
     Down
     |
     /**
-     * Sliding Vertical
+     * Pan gesture recognizes vertical movement (both up and down).
      */
     @!APILevel[
         since: "22",
@@ -3548,7 +3560,7 @@ public enum PanDirection {
     Vertical
     |
     /**
-     * Sliding in all directions.
+     * Pan gesture recognizes movement in all directions (horizontal and vertical).
      */
     @!APILevel[
         since: "22",
@@ -3557,7 +3569,10 @@ public enum PanDirection {
     All
     |
     /**
-     * Supports logical AND and logical OR operations.
+     * Computed direction based on a numeric value.
+     * Supports logical AND and logical OR operations with other PanDirection values.
+     *
+     * @param { UInt32 } value - The computed direction value.
      */
     @!APILevel[
         since: "22",
@@ -3583,6 +3598,10 @@ public enum PanDirection {
 
     /**
      * Perform a logical OR(|) operation on PanDirection.
+     * Combines two PanDirection values to create a new direction that includes both.
+     *
+     * @param { PanDirection } right - The PanDirection to perform OR operation with.
+     * @returns { PanDirection }
      */
     @!APILevel[
         since: "22",
@@ -3594,6 +3613,10 @@ public enum PanDirection {
 
     /**
      * Perform a logical AND(&) operation on PanDirection.
+     * Creates a new direction that represents the intersection of two PanDirection values.
+     *
+     * @param { PanDirection } right - The PanDirection to perform AND operation with.
+     * @returns { PanDirection }
      */
     @!APILevel[
         since: "22",
@@ -3605,7 +3628,7 @@ public enum PanDirection {
 }
 
 /**
- * Creating an Object
+ * Creating an Object.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -3652,11 +3675,6 @@ public enum GestureMode {
 }
 
 /**
- * the position of Corresponding enum in Native:
- * Path: /frameworks/base/geometry/axis.h
- * Identifier: Axis
- */
-/**
  * Axis enumeration description.
  */
 @Derive[Equatable]
@@ -3666,7 +3684,7 @@ public enum GestureMode {
 ]
 public enum Axis {
     /**
-     * Longitudinal arrangement
+     * Components are arranged from top to bottom along the vertical axis.
      */
     @!APILevel[
         since: "22",
@@ -3675,7 +3693,7 @@ public enum Axis {
     Vertical
     |
     /**
-     * Horizontal arrangement.
+     * Components are arranged from left to right along the horizontal axis.
      */
     @!APILevel[
         since: "22",
@@ -3732,6 +3750,8 @@ public enum ResponseType {
 
 /**
  * Indicates the share option.
+ * Defines the scope and availability of content sharing functionality for components.
+ * Controls how and where users can share or copy content from interactive elements.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -3741,6 +3761,8 @@ public enum ResponseType {
 public enum CopyOptions {
     /**
      * Not allow share.
+     * Content sharing is completely disabled for the component.
+     * Users cannot copy or share content through standard sharing mechanisms.
      */
     @!APILevel[
         since: "22",
@@ -3815,7 +3837,7 @@ public enum TouchType {
     Up
     |
     /**
-     * Triggered when the finger presses on the screen.
+     * Triggered when the mouse is Moved.
      */
     @!APILevel[
         since: "22",
@@ -3833,7 +3855,7 @@ public enum TouchType {
     Cancel
     |
     /**
-     * Unknown TouchType.
+     * Unknown device type.
      */
     @!APILevel[
         since: "22",
@@ -3943,7 +3965,8 @@ public enum SideBarContainerType {
     Embed
     |
     /**
-     * The sidebar visible
+     * The sheet is displayed at the top of the window corresponding to the current **UIContext** instance,
+     * above all pages. It is displayed at the same level as dialog boxes.
      */
     @!APILevel[
         since: "22",
@@ -3952,7 +3975,7 @@ public enum SideBarContainerType {
     Overlay
     |
     /**
-     * The sidebar AUTO
+     * Defines menu automatically haptic feedback.
      */
     @!APILevel[
         since: "22",
@@ -3972,7 +3995,7 @@ public enum SideBarContainerType {
 }
 
 /**
- * Sets the sidebar position of showing
+ * Sets the sidebar position.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -3981,7 +4004,7 @@ public enum SideBarContainerType {
 ]
 public enum SideBarPosition {
     /**
-     * The sidebar is on the Start of the container
+     * Effective only for the starting edge.
      */
     @!APILevel[
         since: "22",
@@ -3990,7 +4013,7 @@ public enum SideBarPosition {
     Start
     |
     /**
-     * The sidebar is on the End of the container
+     * Effective only for the end edge.
      */
     @!APILevel[
         since: "22",
@@ -4018,7 +4041,7 @@ public enum SideBarPosition {
 ]
 public enum SourceType {
     /**
-     * Unknown type.
+     * Unknown device type.
      */
     @!APILevel[
         since: "22",
@@ -4085,7 +4108,7 @@ public enum SourceType {
 }
 
 /**
- * Function Called by Mouse
+ * Function Called by Mouse.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -4094,7 +4117,7 @@ public enum SourceType {
 ]
 public enum MouseButton {
     /**
-     * Mouse None Button.
+     * No mouse button.
      */
     @!APILevel[
         since: "22",
@@ -4103,7 +4126,7 @@ public enum MouseButton {
     None
     |
     /**
-     * Mouse Left Button.
+     * Mouse left button.
      */
     @!APILevel[
         since: "22",
@@ -4112,7 +4135,7 @@ public enum MouseButton {
     Left
     |
     /**
-     * Mouse Right Button.
+     * Mouse right button.
      */
     @!APILevel[
         since: "22",
@@ -4130,7 +4153,7 @@ public enum MouseButton {
     Middle
     |
     /**
-     * Mouse Back Button.
+     * Mouse back button.
      */
     @!APILevel[
         since: "22",
@@ -4174,7 +4197,7 @@ public enum MouseButton {
 }
 
 /**
- * Function Called by Mouse
+ * Function Called by Mouse.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -4183,7 +4206,7 @@ public enum MouseButton {
 ]
 public enum MouseAction {
     /**
-     * None MouseAction
+     * No mouse action.
      */
     @!APILevel[
         since: "22",
@@ -4192,7 +4215,8 @@ public enum MouseAction {
     None
     |
     /**
-     * Triggered when the mouse is pressed.
+     * Triggered when the mouse is pressed
+     *
      */
     @!APILevel[
         since: "22",
@@ -4210,7 +4234,7 @@ public enum MouseAction {
     Release
     |
     /**
-     * Triggered when the mouse is Moved.
+     * Triggered when the mouse is moved.
      */
     @!APILevel[
         since: "22",
@@ -4281,7 +4305,7 @@ public enum MouseAction {
 }
 
 /**
- * Type of the input device that triggers the current key.
+ * Type of the input device that triggers the current key, such as the keyboard or handle.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -4344,7 +4368,7 @@ public enum KeySource {
 ]
 public enum KeyType {
     /**
-     * Unknown KeyType.
+     * Unknown device type.
      */
     @!APILevel[
         since: "22",
@@ -4353,7 +4377,7 @@ public enum KeyType {
     Unknown
     |
     /**
-     * Press the key.
+     * Key is pressed.
      */
     @!APILevel[
         since: "22",
@@ -4362,7 +4386,7 @@ public enum KeyType {
     Down
     |
     /**
-     * The key is released.
+     * Key is released.
      */
     @!APILevel[
         since: "22",
@@ -4438,7 +4462,7 @@ public enum ModifierKey {
 }
 
 /**
- * Function key for hot key.
+ * CheckboxGroup SelectStatus.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -4447,7 +4471,7 @@ public enum ModifierKey {
 ]
 public enum FunctionKey {
     /**
-     * Escape key.
+     * Escape key. Typically used to cancel or exit current operation.
      */
     @!APILevel[
         since: "22",
@@ -4564,7 +4588,7 @@ public enum FunctionKey {
     F12
     |
     /**
-     * Tab key.
+     * Tab key. Used for moving focus between UI elements or inserting tab characters.
      */
     @!APILevel[
         since: "22",
@@ -4636,6 +4660,7 @@ public enum FunctionKey {
 
 /**
  * DataPanelType enum
+ * This enum defines the types of data panels available for displaying data.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -4644,7 +4669,7 @@ public enum FunctionKey {
 ]
 public enum DataPanelType {
     /**
-     * Line Rainbow
+     * The circle shape.
      */
     @!APILevel[
         since: "22",
@@ -4681,7 +4706,7 @@ public enum DataPanelType {
 ]
 public enum ItemState {
     /**
-     * Default State
+     * Normal state. The item is in its default, active state.
      */
     @!APILevel[
         since: "22",
@@ -4756,7 +4781,7 @@ public enum RefreshStatus {
     Drag
     |
     /**
-     * The pull-down exceeds the refresh distance.
+     * Over-drag state. The pull-down exceeds the refresh distance threshold.
      */
     @!APILevel[
         since: "22",
@@ -4765,7 +4790,7 @@ public enum RefreshStatus {
     OverDrag
     |
     /**
-     * After the pull-down, it rebounds to the refresh distance and enters the refresh state.
+     * After the pull-down, it rebounds to the refresh distance and enters the refresh state
      */
     @!APILevel[
         since: "22",
@@ -4774,7 +4799,7 @@ public enum RefreshStatus {
     Refresh
     |
     /**
-     * After refresh, return to the initial state.
+     * Done state. Refresh is complete, and the component is returning to its initial state.
      */
     @!APILevel[
         since: "22",
@@ -4807,7 +4832,8 @@ public enum RefreshStatus {
 }
 
 /**
- * Seek mode.
+ * Seek mode for media playback.
+ * This enum defines how seeking operations should be performed.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -4864,7 +4890,8 @@ public enum SeekMode {
 }
 
 /**
- * playback speed.
+ * Playback speed options.
+ * This enum defines the available playback speed multipliers.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -4873,7 +4900,7 @@ public enum SeekMode {
 ]
 public enum PlaybackSpeed {
     /**
-     * 0.75x speed playback.
+     * 0.75x speed playback. Slower than normal speed.
      */
     @!APILevel[
         since: "22",
@@ -4882,7 +4909,7 @@ public enum PlaybackSpeed {
     SpeedForward075X
     |
     /**
-     * 1.00x speed playback.
+     * 1.00x speed playback. Normal playback speed.
      */
     @!APILevel[
         since: "22",
@@ -4891,7 +4918,7 @@ public enum PlaybackSpeed {
     SpeedForward100X
     |
     /**
-     * 1.25x speed playback.
+     * 1.25x speed playback. Faster than normal speed.
      */
     @!APILevel[
         since: "22",
@@ -4900,7 +4927,7 @@ public enum PlaybackSpeed {
     SpeedForward125X
     |
     /**
-     * 1.75x speed playback.
+     * 1.75x speed playback. Significantly faster than normal speed.
      */
     @!APILevel[
         since: "22",
@@ -4909,7 +4936,7 @@ public enum PlaybackSpeed {
     SpeedForward175X
     |
     /**
-     * 2.00x speed playback.
+     * 2.00x speed playback. Twice the normal playback speed.
      */
     @!APILevel[
         since: "22",
@@ -4981,7 +5008,7 @@ public enum PlaybackSpeed {
 }
 
 /**
- * CheckboxGroup SelectStatus
+ * All checkboxes are selected.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -4990,7 +5017,7 @@ public enum PlaybackSpeed {
 ]
 public enum SelectStatus {
     /**
-     * All checkboxes are selected.
+     * All checkboxes in the group are selected.
      */
     @!APILevel[
         since: "22",
@@ -5008,7 +5035,7 @@ public enum SelectStatus {
     Part
     |
     /**
-     * None of the checkbox is selected.
+     * None of the checkboxes in the group are selected.
      */
     @!APILevel[
         since: "22",
@@ -5038,6 +5065,7 @@ public enum SelectStatus {
 
 /**
  * Animation status.
+ * This enum defines the various states an animation can be in.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -5046,7 +5074,7 @@ public enum SelectStatus {
 ]
 public enum AnimationStatus {
     /**
-     * Initial state of the animation.
+     * Initial state of the animation. The animation has not yet started.
      */
     @!APILevel[
         since: "22",
@@ -5064,7 +5092,7 @@ public enum AnimationStatus {
     Running
     |
     /**
-     * The animation is paused.
+     * The animation is paused and can be resumed.
      */
     @!APILevel[
         since: "22",
@@ -5073,7 +5101,7 @@ public enum AnimationStatus {
     Paused
     |
     /**
-     * The animation is stopped.
+     * The animation is stopped and must be restarted from the beginning.
      */
     @!APILevel[
         since: "22",
@@ -5095,6 +5123,7 @@ public enum AnimationStatus {
 
 /**
  * Sets the state before and after the animation starts.
+ * This enum defines how an animation behaves before and after its active duration.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -5103,7 +5132,7 @@ public enum AnimationStatus {
 ]
 public enum FillMode {
     /**
-     * Restores to the initial state after the playback is complete.
+     * No fill mode. The animation does not apply any styles before starting or after ending.
      */
     @!APILevel[
         since: "22",
@@ -5160,7 +5189,7 @@ public enum FillMode {
 ]
 public enum SwipeEdgeEffect {
     /**
-     * Elastic physical action, sliding to the edge can continue to slide for a distance based on the initial speed or touch event, and spring back when released.
+     * Spring effect. Provides an elastic physical action when sliding to the edge, allowing continued sliding based on initial speed or touch events, with a spring-back when released.
      */
     @!APILevel[
         since: "22",
@@ -5169,7 +5198,7 @@ public enum SwipeEdgeEffect {
     Spring
     |
     /**
-     * Sliding to the edge has no effect.
+     * No effect. Sliding to the edge has no visual effect.
      */
     @!APILevel[
         since: "22",
@@ -5197,7 +5226,7 @@ public enum SwipeEdgeEffect {
 ]
 public enum SharedTransitionEffectType {
     /**
-     * The location of the destination page element remains unchanged, and you can configure the transparency animation. Currently,
+     * Static effect. The location of the destination page element remains unchanged, and you can configure the transparency animation. Currently,
      * only the static effect configured for redirecting to the target page takes effect.
      */
     @!APILevel[
@@ -5207,7 +5236,7 @@ public enum SharedTransitionEffectType {
     Static
     |
     /**
-     * Move the source page element to the destination page element location and scale it appropriately.
+     * Exchange effect. Move the source page element to the destination page element location and scale it appropriately.
      */
     @!APILevel[
         since: "22",
@@ -5235,7 +5264,8 @@ public enum SharedTransitionEffectType {
 ]
 public enum ScrollState {
     /**
-     * Not activated.
+     * Idle state. Triggered when the scroll state returns to idle, and when the controller's
+     * non-animated methods are used to control the scroll.
      */
     @!APILevel[
         since: "22",
@@ -5244,7 +5274,8 @@ public enum ScrollState {
     Idle
     |
     /**
-     * Scrolling status.
+     * Scroll state. Triggered when the list is dragged with the finger,
+     * when the scrollbar is dragged, or when the mouse scroll wheel is used.
      */
     @!APILevel[
         since: "22",
@@ -5291,7 +5322,7 @@ public enum ScrollState {
 ]
 public enum ListItemAlign {
     /**
-     * The list items are packed toward the start edge of the <em>List</em> component along the cross axis.
+     * Start alignment. The list items are packed toward the start edge of the List component along the cross axis.
      */
     @!APILevel[
         since: "22",
@@ -5300,7 +5331,7 @@ public enum ListItemAlign {
     Start
     |
     /**
-     * The list items are centered in the <em>List</em> component along the cross axis.
+     * Center alignment. The list items are centered in the List component along the cross axis.
      */
     @!APILevel[
         since: "22",
@@ -5309,7 +5340,7 @@ public enum ListItemAlign {
     Center
     |
     /**
-     * The list items are packed toward the end edge of the <em>List</em> component along the cross axis.
+     * End alignment. The list items are packed toward the end edge of the List component along the cross axis.
      */
     @!APILevel[
         since: "22",
@@ -5358,7 +5389,7 @@ public enum StickyStyle {
     Header
     |
     /**
-     * In the <em>ListItemGroup</em> component, the footer is pinned to the bottom,
+     * In the ListItemGroup component, the footer is pinned to the bottom,
      * and the header is not pinned to the top.
      */
     @!APILevel[
@@ -5399,7 +5430,8 @@ public enum StickyStyle {
 ]
 public enum RichEditorSpanType {
     /**
-     * Text,corresponding textSpan type.
+     * Text,corresponding textSpan type
+     *
      */
     @!APILevel[
         since: "22",
@@ -5408,7 +5440,8 @@ public enum RichEditorSpanType {
     Text
     |
     /**
-     * Image,corresponding imageSpan type.
+     * Image,corresponding imageSpan type
+     *
      */
     @!APILevel[
         since: "22",
@@ -5662,7 +5695,7 @@ public enum PlayMode {
     Alternate
     |
     /**
-     * The animation plays backwards on odd numbers (1, 3, 7...) and forwards on even numbers (2, 4, 6...)..
+     * The animation plays backwards on odd numbers (1, 3, 7...) and forwards on even numbers (2, 4, 6...).
      */
     @!APILevel[
         since: "22",
@@ -5683,7 +5716,7 @@ public enum PlayMode {
 }
 
 /**
- * GradientDirection enumeration description
+ * GradientDirection enumeration description.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -5692,7 +5725,7 @@ public enum PlayMode {
 ]
 public enum GradientDirection {
     /**
-     * Right to left.
+     * Gradient flows from the right edge to the left edge of the component.
      */
     @!APILevel[
         since: "22",
@@ -5701,7 +5734,7 @@ public enum GradientDirection {
     Left
     |
     /**
-     * From the bottom up.
+     * Gradient flows from the bottom edge to the top edge of the component.
      */
     @!APILevel[
         since: "22",
@@ -5710,7 +5743,7 @@ public enum GradientDirection {
     Top
     |
     /**
-     * From left to right.
+     * Gradient flows from the left edge to the right edge of the component.
      */
     @!APILevel[
         since: "22",
@@ -5719,7 +5752,7 @@ public enum GradientDirection {
     Right
     |
     /**
-     * From the top down.
+     * Gradient flows from the top edge to the bottom edge of the component.
      */
     @!APILevel[
         since: "22",
@@ -5728,7 +5761,7 @@ public enum GradientDirection {
     Bottom
     |
     /**
-     * Top Left
+     * Gradient flows from the top-right corner to the bottom-left corner of the component.
      */
     @!APILevel[
         since: "22",
@@ -5737,7 +5770,7 @@ public enum GradientDirection {
     LeftTop
     |
     /**
-     * Left Bottom
+     * Gradient flows from the top-left corner to the bottom-right corner of the component.
      */
     @!APILevel[
         since: "22",
@@ -5746,7 +5779,7 @@ public enum GradientDirection {
     LeftBottom
     |
     /**
-     * Right Top
+     * Gradient flows from the bottom-left corner to the top-right corner of the component.
      */
     @!APILevel[
         since: "22",
@@ -5755,7 +5788,7 @@ public enum GradientDirection {
     RightTop
     |
     /**
-     * Right Bottom
+     * Gradient flows from the top-left corner to the bottom-right corner of the component.
      */
     @!APILevel[
         since: "22",
@@ -5764,7 +5797,7 @@ public enum GradientDirection {
     RightBottom
     |
     /**
-     * None
+     * No gradient is applied, resulting in a solid color fill.
      */
     @!APILevel[
         since: "22",
@@ -6023,7 +6056,8 @@ public enum DialogAlignment {
     Bottom
     |
     /**
-     * Default alignment.
+     * Use default animation.
+     * Upward animation when entering and downward animation when exiting.
      */
     @!APILevel[
         since: "22",
@@ -6396,7 +6430,7 @@ public enum ThemeColorMode {
     Light
     |
     /**
-     * Defines the dark mode.
+     * Dark mode.
      */
     @!APILevel[
         since: "22",
@@ -6426,7 +6460,7 @@ public enum ThemeColorMode {
 public enum AdaptiveColor {
     /**
      * Adaptive color mode is not used.
-     * The default color is used as the mask color. Using a mode other than **DEFAULT** can be more time-consuming.
+     * The default color is used as the mask color. Using a mode other than **Default** can be more time-consuming.
      */
     @!APILevel[
         since: "22",
@@ -6500,7 +6534,7 @@ public enum ControlSize {
 ]
 public enum OptionWidthMode {
     /**
-     * The menu width fit the content.
+     * The sheet height automatically adapts to the content.
      */
     @!APILevel[
         since: "22",
@@ -6612,7 +6646,7 @@ public enum MenuAlignType {
 }
 
 /**
- * Enum type supplied to {@link darkMode} for setting the web dark mode.
+ * Enum type supplied to darkMode for setting the web dark mode.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -6736,7 +6770,7 @@ public enum SourceTool {
 }
 
 /**
- * Repetition mode.
+ * Do not draw the picture again.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -6745,7 +6779,7 @@ public enum SourceTool {
 ]
 public enum Repetition {
     /**
-     * The repeat method of image repetition.
+     * The source image's slices are tiled. Tiles beyond the border box will be clipped
      */
     @!APILevel[
         since: "22",
@@ -6754,7 +6788,7 @@ public enum Repetition {
     Repeat
     |
     /**
-     * The repeat-x method of image repetition.
+     * The source image's slices are tiled. Tiles beyond the border box will be clipped.
      */
     @!APILevel[
         since: "22",
@@ -6763,7 +6797,7 @@ public enum Repetition {
     RepeatX
     |
     /**
-     * The repeat-y method of image repetition.
+     * The source image's slices are tiled. Tiles beyond the border box will be clipped.
      */
     @!APILevel[
         since: "22",
@@ -6790,7 +6824,7 @@ public enum Repetition {
     Clamp
     |
     /**
-     * The mirror method of image repetition.
+     * Flip the orignial image horizontally
      */
     @!APILevel[
         since: "22",
@@ -6933,7 +6967,6 @@ public enum ScrollSource {
 ]
 public enum ContentType {
     /**
-     * User name content type.
      * Password Vault, when enabled, can automatically save and fill in usernames.
      */
     @!APILevel[
@@ -6943,7 +6976,6 @@ public enum ContentType {
     UserName
     |
     /**
-     * Password content type.
      * Password Vault, when enabled, can automatically save and fill in passwords.
      */
     @!APILevel[
@@ -6953,7 +6985,6 @@ public enum ContentType {
     Password
     |
     /**
-     * New password content type.
      * Password Vault, when enabled, can automatically generate a new password.
      */
     @!APILevel[
@@ -6963,7 +6994,6 @@ public enum ContentType {
     NewPassword
     |
     /**
-     * Full street address content type.
      * The scenario-based autofill feature, when enabled,
      * can automatically save and fill in full street addresses.
      */
@@ -6974,7 +7004,6 @@ public enum ContentType {
     FullStreetAddress
     |
     /**
-     * House number content type.
      * The scenario-based autofill feature, when enabled,
      * can automatically save and fill in house numbers.
      */
@@ -6985,7 +7014,6 @@ public enum ContentType {
     HouseNumber
     |
     /**
-     * District address content type.
      * The scenario-based autofill feature, when enabled,
      * can automatically save and fill in districts and counties.
      */
@@ -6996,7 +7024,6 @@ public enum ContentType {
     DistrictAddress
     |
     /**
-     * City address content type.
      * The scenario-based autofill feature, when enabled,
      * can automatically save and fill in cities.
      */
@@ -7007,7 +7034,6 @@ public enum ContentType {
     CityAddress
     |
     /**
-     * Province address content type.
      * The scenario-based autofill feature, when enabled,
      * can automatically save and fill in provinces.
      */
@@ -7018,7 +7044,6 @@ public enum ContentType {
     ProvinceAddress
     |
     /**
-     * Country address content type.
      * The scenario-based autofill feature, when enabled,
      * can automatically save and fill in countries.
      */
@@ -7029,7 +7054,6 @@ public enum ContentType {
     CountryAddress
     |
     /**
-     * Person full name content type.
      * The scenario-based autofill feature, when enabled,
      * can automatically save and fill in full names.
      */
@@ -7040,7 +7064,6 @@ public enum ContentType {
     PersonFullName
     |
     /**
-     * Person last name content type.
      * The scenario-based autofill feature, when enabled,
      * can automatically save and fill in last names.
      */
@@ -7051,7 +7074,6 @@ public enum ContentType {
     PersonLastName
     |
     /**
-     * Person first name content type.
      * The scenario-based autofill feature, when enabled,
      * can automatically save and fill in first names.
      */
@@ -7520,7 +7542,13 @@ public enum TextContentStyle {
     Default
     |
     /**
-     * Text content inline style.
+     * Text input inline style.
+     * NOTE:
+     * The background height of the selected text is the same as the height of the text box.
+     * This style is used in scenarios where editing and non-editing states are obvious,
+     * for example, renaming in the file list view.
+     * The showError attribute is not supported for this style.
+     * This style does not allow for text dragging and dropping.
      */
     @!APILevel[
         since: "22",
@@ -7751,7 +7779,7 @@ public enum DialogButtonStyle {
 }
 
 /**
- * Enumerates the length metrics unit.
+ * Default alignment.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -7788,7 +7816,7 @@ public enum LengthMetricsUnit {
 }
 
 /**
- * Indicates the attribute of the current text direction.
+ * Elements are laid out from right to left.
  */
 @Derive[Equatable]
 @!APILevel[
@@ -7854,7 +7882,7 @@ public enum CanvasFillRule {
     EvenOdd
     |
     /**
-     * (Default) Non-zero Wrap Rules
+     * There is no thumb.
      */
     @!APILevel[
         since: "22",
@@ -7990,7 +8018,7 @@ public enum BlurStyle {
     Thick
     |
     /**
-     * BackgroundThin material.
+     * Material that creates the minimum depth of field effect.
      */
     @!APILevel[
         since: "22",
@@ -7999,7 +8027,7 @@ public enum BlurStyle {
     BackgroundThin
     |
     /**
-     * BackgroundRegular material.
+     * Material that creates a medium shallow depth of field effect.
      */
     @!APILevel[
         since: "22",
@@ -8008,7 +8036,7 @@ public enum BlurStyle {
     BackgroundRegular
     |
     /**
-     * BackgroundThick material.
+     * Material that creates a high shallow depth of field effect.
      */
     @!APILevel[
         since: "22",
@@ -8017,7 +8045,7 @@ public enum BlurStyle {
     BackgroundThick
     |
     /**
-     * BackgroundUltraThick material.
+     * Material that creates the maximum depth of field effect.
      */
     @!APILevel[
         since: "22",
@@ -8035,7 +8063,7 @@ public enum BlurStyle {
     None
     |
     /**
-     * ComponentUltraThin material.
+     * Component ultra-thin material.
      */
     @!APILevel[
         since: "22",
@@ -8044,7 +8072,7 @@ public enum BlurStyle {
     ComponentUltraThin
     |
     /**
-     * ComponentThin material.
+     * Component thin material.
      */
     @!APILevel[
         since: "22",
@@ -8053,7 +8081,7 @@ public enum BlurStyle {
     ComponentThin
     |
     /**
-     * ComponentRegular material.
+     * Component regular material.
      */
     @!APILevel[
         since: "22",
@@ -8062,7 +8090,7 @@ public enum BlurStyle {
     ComponentRegular
     |
     /**
-     * ComponentThick material.
+     * Defines the thick component material.
      */
     @!APILevel[
         since: "22",
@@ -8071,7 +8099,7 @@ public enum BlurStyle {
     ComponentThick
     |
     /**
-     * ComponentUltraThick material.
+     * Defines the ultra thick component material.
      */
     @!APILevel[
         since: "22",
@@ -8138,9 +8166,8 @@ public enum DismissReason {
     |
     /**
      * Slide down
-     * <p><strong>NOTE</strong>:
-     * <br>This API is effective only in sheet transition.
-     * </p>
+     * NOTE:
+     * This API is effective only in sheet transition.
      */
     @!APILevel[
         since: "22",
@@ -8197,10 +8224,9 @@ public enum DismissReason {
 public enum TextInputStyle {
     /**
      * Text input default style.
-     * <p><strong>NOTE</strong>:
-     * <br>The caret width is fixed at 1.5.vp,
+     * NOTE:
+     * The caret width is fixed at 1.5.vp,
      * and the caret height is subject to the background height and font size of the selected text.
-     * </p>
      */
     @!APILevel[
         since: "22",
@@ -8210,12 +8236,11 @@ public enum TextInputStyle {
     |
     /**
      * Text input inline style.
-     * <br>The background height of the selected text is the same as the height of the text box.
-     * <br>This style is used in scenarios where editing and non-editing states are obvious,
+     * The background height of the selected text is the same as the height of the text box.
+     * This style is used in scenarios where editing and non-editing states are obvious,
      * for example, renaming in the file list view.
-     * <br>The showError attribute is not supported for this style.
-     * <br>This style does not allow for text dragging and dropping.
-     * </p>
+     * The showError attribute is not supported for this style.
+     * This style does not allow for text dragging and dropping.
      */
     @!APILevel[
         since: "22",

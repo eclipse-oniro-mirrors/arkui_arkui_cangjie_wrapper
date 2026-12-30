@@ -24,7 +24,7 @@ import ohos.labels.{APILevel}
 foreign func FfiOHOSAceFrameworkCircleInsCreate(width: Float64, widthUnit: Int32, height: Float64, heightUnit: Int32): Int64
 
 /**
- * A shape component that renders a circular graphic element.
+ * Defines a circle drawing class.
  */
 @!APILevel[
     since: "22",

@@ -580,9 +580,9 @@ public class NavPathStack <: RemoteData {
      *
      * @param { ?String } name - Indicates the name of the NavDestination to be pushed.
      * @param { ?String } param - Indicates the detailed parameter of the NavDestination to be pushed.
-     * @param { ?Bool } animated - Indicates whether the transition is animated.
-     * <br>Default value: **true**.
-     * <br>**true**: The transition animation is supported. **false**: The transition animation is not supported.
+     * @param { ?Bool } [animated] - Indicates whether the transition is animated.
+     *      Default value: true.
+     *      true: The transition animation is supported. false: The transition animation is not supported.
      * @returns { Unit }
      */
     @!APILevel[
@@ -699,7 +699,7 @@ public class Navigation <: CommonMethodComponent<Navigation> & NavigationAttribu
      * Navigation title.
      *
      * @param { ?ResourceStr } value - Navigation title.
-     * @param { ?NavigationTitleOptions } options - Indicates the options of titlebar.
+     * @param { ?NavigationTitleOptions } [options] - Indicates the options of titlebar.
      * @returns { This }
      */
     @!APILevel[

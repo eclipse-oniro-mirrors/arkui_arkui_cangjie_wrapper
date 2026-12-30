@@ -132,7 +132,6 @@ public class TouchObject {
 
     /**
      * X coordinate of the touch point relative to the upper left corner of the event responding component.
-     * Position of the touch point relative to the component that received the event.
      */
     @!APILevel[
         since: "22",
@@ -141,8 +140,7 @@ public class TouchObject {
     public var x: Float64
 
     /**
-     * Y coordinate of the touch point relative to the upper edge of the touched element.
-     * Position of the touch point relative to the component that received the event.
+     * Y coordinate of the click point relative to the left edge of the clicked element.
      */
     @!APILevel[
         since: "22",
@@ -185,7 +183,6 @@ public class TouchObject {
 public class ClickEvent <: BaseEvent {
     /**
      * X coordinate of the click point relative to the left edge of the clicked element.
-     * Position within the clicked component's coordinate system.
      */
     @!APILevel[
         since: "22",
@@ -194,7 +191,6 @@ public class ClickEvent <: BaseEvent {
     public var x: Float64
     /**
      * Y coordinate of the click point relative to the upper edge of the clicked element.
-     * Position within the clicked component's coordinate system.
      */
     @!APILevel[
         since: "22",
@@ -270,7 +266,6 @@ public class DragItemInfo {
 
     /**
      * Uses the custom builder for drawing, if pixelMap is set, this value is ignored.
-     * Custom visual representation of the dragged item.
      */
     @!APILevel[
         since: "22",

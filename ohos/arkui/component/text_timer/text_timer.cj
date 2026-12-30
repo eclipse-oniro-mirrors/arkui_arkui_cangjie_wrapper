@@ -134,7 +134,7 @@ public class TextTimerController <: RemoteDataLite {
     }
 
     /**
-     * Provides a start event for timer.
+     * Starts the timer.
      *
      * @returns { Unit } Returns nothing.
      */
@@ -149,7 +149,7 @@ public class TextTimerController <: RemoteDataLite {
     }
 
     /**
-     * Provides a pause event for timer.
+     * Pauses the timer.
      *
      * @returns { Unit } Returns nothing.
      */
@@ -164,7 +164,7 @@ public class TextTimerController <: RemoteDataLite {
     }
 
     /**
-     * Provides an event to reset timer.
+     * Resets the timer.
      *
      * @returns { Unit } Returns nothing.
      */

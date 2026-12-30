@@ -19,7 +19,7 @@ import ohos.arkui.component.shape.{CommonShapeMethod}
 import ohos.labels.{APILevel}
 
 /**
- * Defines Line Component.
+ * Provides attribute for Line.
  */
 @!APILevel[
     since: "22",

@@ -34,7 +34,7 @@ foreign {
 }
 
 /**
- * Provides attribute for Line.
+ * Defines Line Component.
  */
 @!APILevel[
     since: "22",

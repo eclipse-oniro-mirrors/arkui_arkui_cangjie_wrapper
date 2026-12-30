@@ -72,7 +72,6 @@ public class LocalStorage {
     /**
      * Check if LocalStorage has a property with given name.
      * Return true if property with given name exists.
-     * Same as ES6 Map.prototype.has().
      *
      * @param { String } propName - searched property name.
      * @returns { Bool } true if property with such name exists in LocalStorage.
@@ -86,10 +85,9 @@ public class LocalStorage {
     }
 
     /**
-     * Provide names of all properties in LocalStorage.
-     * Same as ES6 Map.prototype.keys().
+     * Return the array of all keys.
      *
-     * @returns { EquatableCollection<String> } Collection of property names.
+     * @returns { EquatableCollection<String> } return an EquatableCollection type.
      */
     @!APILevel[
         since: "22",
@@ -115,7 +113,7 @@ public class LocalStorage {
 
     /**
      * Returns value of given property.
-     * Returns undefined if no property with this name.
+     * Returns None if no property with this name.
      *
      * @param { String } propName - name of the property to retrieve
      * @returns { ?T } property value if found.
@@ -138,7 +136,7 @@ public class LocalStorage {
     /**
      * Set value of given property in LocalStorage.
      * Method sets nothing and returns false if property with this name does not exist in LocalStorage.
-     * newValue can be undefined or null from API 12.
+     * newValue can be None or null from API 12.
      *
      * @param { String } propName - name of the property to set
      * @param { T } newValue - must be of type T.
@@ -164,11 +162,11 @@ public class LocalStorage {
     /**
      * Set value of given property, if it exists, see set() .
      * Add property if no property with given name and initialize with given value.
-     * newValue can be undefined or null from API 12.
+     * newValue can be None or null from API 12.
      *
      * @param { String } propName - name of the property to set or create
-     * @param { T } newValue - must be of type T, can be undefined or null.
-     * @returns { boolean } true on success, i.e. when above conditions are satisfied, otherwise false.
+     * @param { T } newValue - must be of type T, can be None or null.
+     * @returns { Bool } true on success, i.e. when above conditions are satisfied, otherwise false.
      */
     @!APILevel[
         since: "22",
@@ -194,7 +192,7 @@ public class LocalStorage {
      * Create and return a two-way sync "(link") to named property.
      *
      * @param { String } propName - name of source property in LocalStorage.
-     * @returns { ?ObservedProperty<T> } The instance of ObservedProperty<T>.
+     * @returns { ?ObservedProperty<T> } instance of ObservedProperty<T> return None if named property does not already exist in LocalStorage Apps can use SDK functions of base class ObservedProperty<T>.
      */
     @!APILevel[
         since: "22",
@@ -218,7 +216,6 @@ public class LocalStorage {
      * @param { T } defaultValue - value to be used for initializing new property in LocalStorage
      *        default value must be of type T.
      * @returns { ObservedProperty<T> } The instance of ObservedProperty<T>. Apps can use SDK functions of base class ObservedProperty<T>
-     * @throws { BusinessException } 100001 - Internal error.
      */
     @!APILevel[
         since: "22",
@@ -262,8 +259,7 @@ public class LocalStorage {
      * @param { String } propName - name of source property in LocalStorage.
      * @param { T } defaultValue - value to be used for initializing new property in LocalStorage.
      *         Default value must be of type T.
-     * @returns { ObservedProperty<T> } The instance of ObservedProperty<T>.
-     * @throws { BusinessException } 100001 - Internal error.
+     * @returns { ObservedProperty<T> } instance of ObservedProperty<T> Apps can use SDK functions of base class ObservedProperty<T>.
      */
     @!APILevel[
         since: "22",

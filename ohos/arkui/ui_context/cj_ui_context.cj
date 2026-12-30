@@ -53,7 +53,7 @@ public class UIContext {
     /**
      * Obtains a PromptAction object.
      *
-     * @returns { PromptAction } PromptAction object.
+     * @returns { PromptAction } PromptAction object
      */
     @!APILevel[
         since: "22",
@@ -140,11 +140,11 @@ public class UIContext {
     }
 
     /**
-    * Converts a value in fp units to a value in px.
-    *
-    * @param { Length } value
-    * @returns { Option<Length> }
-    */
+     * Converts a value in px units to a value in fp.
+     *
+     * @param { Length } value
+     * @returns { Option<Length> }
+     */
     @!APILevel[
         since: "22",
         syscap: "SystemCapability.ArkUI.ArkUI.Full"
@@ -199,10 +199,10 @@ public class UIContext {
     }
 
     /**
-    * Obtains a Router object.
-    *
-    * @returns { Router } Router object.
-    */
+     * Obtains a Router object.
+     *
+     * @returns { Router } Router object
+     */
     @!APILevel[
         since: "22",
         syscap: "SystemCapability.ArkUI.ArkUI.Full"
@@ -335,7 +335,7 @@ public class ContextMenuController {
     }
 
     /**
-     * Close the context menu.
+     * Close context menu.
      */
     @!APILevel[
         since: "22",

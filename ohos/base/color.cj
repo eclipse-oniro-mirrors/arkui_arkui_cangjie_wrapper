@@ -28,7 +28,7 @@ protected func registerTransAppResourceToResourceColor(fn: (ResourceColor) -> UI
 }
 
 /**
- * Defines the color which can use resource.
+ * Instantiate the ColorMetrics class using ResourceColor
  */
 @!APILevel[
     since: "22",
@@ -72,7 +72,7 @@ extend UInt32 <: ResourceColor {
     /**
      * The hexadecimal value of the color.
      *
-     * @returns { UInt32 } - The rgba value of color
+     * @returns { UInt32 } The rgba value of color.
      */
     @!APILevel[
         since: "22",
@@ -234,7 +234,7 @@ public class Color <: ResourceColor {
     /**
      * The hexadecimal value of the color.
      *
-     * @returns { UInt32 } - The rgba value of color
+     * @returns { UInt32 } The rgba value of color.
      */
     @!APILevel[
         since: "22",

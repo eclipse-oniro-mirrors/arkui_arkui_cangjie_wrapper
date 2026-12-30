@@ -747,7 +747,6 @@ public class SwiperController <: RemoteDataLite {
 
     /**
      * Called when need to stop the swiper animation.
-     * Stops the current Swiper animation.
      *
      * @returns { Unit }
      */
@@ -927,10 +926,9 @@ public class Swiper <: CommonMethodComponent<Swiper> & SwiperAttribute {
     }
 
     /**
-     * Sets the style of the navigation indicator.
+     * Sets the style of the navigation indicator
      *
-     * @param { ?Bool } value - Whether to show the navigation indicator.
-     * @default true
+     * @param { ?Bool } indicator - Whether to show the navigation indicator. The default value is true.
      * @returns { This } Returns the Swiper instance.
      */
     @!APILevel[

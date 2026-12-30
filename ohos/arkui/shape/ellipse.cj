@@ -24,7 +24,7 @@ import ohos.labels.{APILevel}
 foreign func FfiOHOSAceFrameworkEllipseInsCreate(width: Float64, widthUnit: Int32, height: Float64, heightUnit: Int32): Int64
 
 /**
- * A shape component that renders an elliptical graphic element.
+ * Defines an ellipse drawing class.
  */
 @!APILevel[
     since: "22",

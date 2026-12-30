@@ -261,7 +261,6 @@ public enum ButtonStyleMode {
 public class ButtonOptions {
     /**
      * Describes the button style.
-     * @returns { ButtonType } The button shape type.
      */
     @!APILevel[
         since: "22",
@@ -270,7 +269,7 @@ public class ButtonOptions {
     public var shape: ?ButtonType
     /**
      * Indicates whether to enable the switchover effect when the button is pressed. When the status is set to false, the switchover effect is disabled.
-     * @returns { Bool } Whether the state effect is enabled.
+     * @default true
      */
     @!APILevel[
         since: "22",
@@ -278,11 +277,8 @@ public class ButtonOptions {
     ]
     public var stateEffect: ?Bool
     /**
-     * @default true
-     */
-    /**
      * Describes the button style.
-     * @returns { ButtonStyleMode } The button style mode.
+     * @default ButtonStyleMode.Emphasized
      */
     @!APILevel[
         since: "22",
@@ -290,11 +286,8 @@ public class ButtonOptions {
     ]
     public var buttonStyle: ?ButtonStyleMode
     /**
-     * @default ButtonStyleMode.Emphasized
-     */
-    /**
      * Describes the button size.
-     * @returns { ControlSize } The control size of the button.
+     * @default ControlSize.Normal
      */
     @!APILevel[
         since: "22",
@@ -302,11 +295,8 @@ public class ButtonOptions {
     ]
     public var controlSize: ?ControlSize
     /**
-     * @default ControlSize.Normal
-     */
-    /**
      * Describes the button role.
-     * @returns { ButtonRole } The role of the button.
+     * @default ButtonRole.Normal
      */
     @!APILevel[
         since: "22",
@@ -653,10 +643,10 @@ public class Button <: CommonMethodComponent<Button> & ButtonAttribute {
     }
 
     /**
-     * Describes the button style.
+     * setting the shape of checkbox
      *
-     * @param { ?ButtonType } value - The button shape style.
-     * @returns { This } - The instance of the component.
+     * @param { ?ButtonType } value - The configuration of checkbox shape.
+     * @returns { This } The instance of the component.
      */
     @!APILevel[
         since: "22",
@@ -717,8 +707,8 @@ public class Button <: CommonMethodComponent<Button> & ButtonAttribute {
     /**
      * Indicates whether to enable the switchover effect when the button is pressed. When the status is set to false, the switchover effect is disabled.
      *
-     * @param { ?Bool } value - Whether to enable button interactive effect.
-     * @returns { This } - The instance of the component.
+     * @param { ?Bool } value - Whether to enable button interactive effect. The default value is true.
+     * @returns { This } The instance of the component.
      */
     @!APILevel[
         since: "22",
@@ -809,8 +799,8 @@ public class Button <: CommonMethodComponent<Button> & ButtonAttribute {
     /**
      * Describes the button style.
      *
-     * @param { ?ButtonStyleMode } value - Button style mode.
-     * @returns { This } - The instance of the component.
+     * @param { ?ButtonStyleMode } value - button style mode
+     * @returns { This } The instance of the component.
      */
     @!APILevel[
         since: "22",

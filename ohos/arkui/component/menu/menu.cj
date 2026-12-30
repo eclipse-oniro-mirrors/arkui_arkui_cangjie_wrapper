@@ -123,11 +123,9 @@ public class Menu <: CommonMethodComponent<Menu> & MenuAttribute {
     }
 
     /**
-     * Sets the radius of the corner around the menu.
-     * When the radius is less than the menu width, the default border radius is used.
-     * Configures the corner radius of the menu container.
+     * Sets the radius of the corner around the menu. When the radius is more than the menu width, the default border radius is used
      *
-     * @param { ?Length } value - The menu corner radius.
+     * @param { ?Length } value - the border radius.
      * @returns { This } Returns the Menu instance.
      */
     @!APILevel[

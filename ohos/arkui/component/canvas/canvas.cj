@@ -229,7 +229,7 @@ public class CanvasGradient <: RemoteDataLite {
     /**
      * Add a breakpoint defined by offset and color to the gradient.
      *
-     * @param { Float64 } offset - Value between 0 and 1, out of range throws INDEX_SIZE_ERR error.
+     * @param { Float64 } offset - Value between 0 and 1.
      * @param { ?ResourceColor } color - Set the gradient color.
      */
     @!APILevel[

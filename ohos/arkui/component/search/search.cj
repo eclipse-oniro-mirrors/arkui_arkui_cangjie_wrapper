@@ -152,7 +152,7 @@ foreign {
 let DEFAULT_SIZE = 16.0
 
 /**
- * Controller for managing the Search component, including cursor positioning and text operations.
+ * Provides the method of switching the cursor position.
  */
 @!APILevel[
     since: "22",
@@ -179,7 +179,6 @@ public class SearchController <: RemoteDataLite & TextContentControllerBase {
 
     /**
      * Called when the position of the insertion cursor is set.
-     * Sets the position of the text input cursor within the Search component.
      *
      * @param { ?Int32 } value - Length from the start of the character string to the position where the caret is located.
      * @returns { Unit }
